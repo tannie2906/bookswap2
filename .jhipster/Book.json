@@ -1,0 +1,90 @@
+{
+  "applications": "*",
+  "changelogDate": "20240301142824",
+  "dto": "no",
+  "embedded": false,
+  "entityTableName": "book",
+  "fields": [
+    {
+      "fieldName": "title",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "minlength"],
+      "fieldValidateRulesMinlength": "1"
+    },
+    {
+      "fieldName": "author",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "minlength"],
+      "fieldValidateRulesMinlength": "1"
+    },
+    {
+      "fieldName": "yearPublished",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["min", "max"],
+      "fieldValidateRulesMax": "2024",
+      "fieldValidateRulesMin": "0"
+    },
+    {
+      "fieldName": "format",
+      "fieldType": "Format",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "HARDBACK (Hardback),PAPERBACK (Paperback)"
+    },
+    {
+      "fieldName": "bookPages",
+      "fieldType": "Integer"
+    },
+    {
+      "fieldName": "publisher",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "isbn",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "genre",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "description",
+      "fieldType": "byte[]",
+      "fieldTypeBlobContent": "text",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "bookCover",
+      "fieldType": "byte[]",
+      "fieldTypeBlobContent": "image",
+      "fieldValidateRules": ["required"]
+    }
+  ],
+  "fluentMethods": true,
+  "jpaMetamodelFiltering": false,
+  "name": "Book",
+  "pagination": "no",
+  "readOnly": false,
+  "relationships": [
+    {
+      "otherEntityName": "userBookPair",
+      "otherEntityRelationshipName": "book",
+      "relationshipName": "userBookPair",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "wishlist",
+      "otherEntityRelationshipName": "book",
+      "ownerSide": false,
+      "relationshipName": "wishlist",
+      "relationshipType": "many-to-many"
+    },
+    {
+      "otherEntityName": "swaplist",
+      "otherEntityRelationshipName": "book",
+      "ownerSide": false,
+      "relationshipName": "swaplist",
+      "relationshipType": "many-to-many"
+    }
+  ],
+  "service": "no"
+}

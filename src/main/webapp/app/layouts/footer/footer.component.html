@@ -1,0 +1,35 @@
+<style>
+  .policy_link {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+  }
+
+  .policy_link a {
+    margin: 0 20px;
+    color: var(--text-color1);
+  }
+
+  .footer p {
+    text-align: center;
+    margin-top: 20px;
+    font-weight: bold;
+    color: dimgray;
+  }
+</style>
+
+<div class="footer">
+  <label for="font-size">Font Size:</label>
+  <select id="font-size" [(ngModel)]="fontSizeService.userFontSize" (change)="changeFontSize(fontSizeService.userFontSize)">
+    <option *ngFor="let size of fontSizeService.fontSizes" [value]="size">{{ size }}</option>
+  </select>
+  <button class="theme-button" (click)="toggleTheme()">
+    <span class="theme-text">Theme</span>
+  </button>
+  <div class="policy_link">
+    <a routerLink="/gdpr">Contact Us</a>
+    <a routerLink="/gdpr">Privacy & Cookie Policy</a>
+  </div>
+
+  <p>You are accessing an experimental web application developed by participants of the Team Project 2024 module.</p>
+</div>

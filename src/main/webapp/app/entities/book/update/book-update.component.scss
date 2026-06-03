@@ -1,0 +1,45 @@
+@import 'content/scss/global.scss';
+
+.jhi-book-heading {
+  text-align: left;
+  font-family: Arial, sans-serif;
+  font-weight: bold;
+  //color: $heading-font-color;
+  color: var(--text-color2);
+}
+
+label,
+small,
+input,
+.form-format,
+.form-desc,
+.book-type {
+  font-size: var(--user-font-size);
+}
+
+.float-end {
+  float: right;
+}
+
+.rounded {
+  border-radius: 5px;
+  border: none;
+  margin-bottom: 40px;
+  margin-top: 20px;
+  font-size: var(--user-font-size);
+}
+
+.btn-primary {
+  background-color: $beige-btn-color;
+}
+
+.btn-secondary {
+  background-color: $grey-btn-color;
+}
+
+.container {
+  // dont delete this for theme mode
+  padding-top: -30px;
+  //padding-bottom: 10px;
+  padding-bottom: 100px;
+}

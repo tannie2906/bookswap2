@@ -1,0 +1,62 @@
+{
+  "applications": "*",
+  "changelogDate": "20240301142826",
+  "dto": "no",
+  "embedded": false,
+  "entityTableName": "swap",
+  "fields": [
+    {
+      "fieldName": "dateMade",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "status",
+      "fieldType": "SwapStatus",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "ACCEPTED,REJECTED,PENDING,COMPLETED"
+    }
+  ],
+  "fluentMethods": true,
+  "jpaMetamodelFiltering": false,
+  "name": "Swap",
+  "pagination": "no",
+  "readOnly": false,
+  "relationships": [
+    {
+      "otherEntityName": "swapRating",
+      "ownerSide": true,
+      "relationshipName": "user1rating",
+      "relationshipType": "one-to-one"
+    },
+    {
+      "otherEntityName": "swapRating",
+      "ownerSide": true,
+      "relationshipName": "user2rating",
+      "relationshipType": "one-to-one"
+    },
+    {
+      "otherEntityName": "userBookPair",
+      "relationshipName": "pair1",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "userBookPair",
+      "relationshipName": "pair2",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "swapRating",
+      "otherEntityRelationshipName": "swap",
+      "relationshipName": "swapRating",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "matches",
+      "otherEntityRelationshipName": "swap",
+      "ownerSide": false,
+      "relationshipName": "matches",
+      "relationshipType": "many-to-many"
+    }
+  ],
+  "service": "no"
+}

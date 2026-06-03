@@ -1,0 +1,87 @@
+<div class="page-wrapper">
+  <style>
+    h2 {
+      font-size: 35px;
+      font-weight: bold;
+      color: var(--text-color2);
+      margin-bottom: 40px;
+      margin-top: 40px;
+    }
+    .form-control {
+      width: 100%; /* Make the text input boxes shorter */
+      max-width: 300px;
+    }
+
+    .signInbtn {
+      width: 100%;
+      max-width: 300px;
+      font-weight: bold;
+      background-color: #e0d2c2;
+      color: black;
+      border: none;
+    }
+  </style>
+
+  <div>
+    <div class="d-flex justify-content-center">
+      <div class="col-lg-6 col-md-8 col-sm-10" style="text-align: center">
+        <h2 data-cy="loginTitle">Sign in</h2>
+        <div class="alert alert-danger" *ngIf="authenticationError" data-cy="loginError">
+          <strong>Failed to sign in!</strong> Please check your credentials and try again.
+        </div>
+        <form class="form" role="form" (ngSubmit)="login()" [formGroup]="loginForm">
+          <div class="mb-3">
+            <label class="username-label" for="username" style="margin-bottom: 10px">Username</label>
+            <input
+              type="text"
+              class="form-control"
+              name="username"
+              id="username"
+              placeholder="Your username"
+              formControlName="username"
+              #username
+              data-cy="username"
+              style="margin: auto"
+            />
+          </div>
+
+          <div class="mb-3">
+            <label for="password" style="margin-bottom: 10px">Password</label>
+            <input
+              type="password"
+              class="form-control"
+              name="password"
+              id="password"
+              placeholder="Your password"
+              formControlName="password"
+              data-cy="password"
+              style="margin: auto"
+            />
+          </div>
+          <div style="margin-bottom: 40px">
+            <span style="font-size: 14px"
+              >Forgot your password?
+              <a class="alert-link" routerLink="/account/reset/request" data-cy="forgetYourPasswordSelector">Click here</a></span
+            >
+          </div>
+
+          <div class="form-check" style="margin-bottom: 7px">
+            <label class="form-check-label" for="rememberMe">
+              <input class="form-check-input" type="checkbox" name="rememberMe" id="rememberMe" formControlName="rememberMe" />
+              <span style="color: var(--text-color2); font-style: italic; font-size: 15px">Remember me</span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-primary signInbtn" data-cy="submit">Sign in</button>
+          <div style="margin-top: 18px; margin-bottom: 18px">
+            <button class="btn btn-primary signInbtn" routerLink="/account/register">Register</button>
+          </div>
+
+          <div style="margin-top: 20px; margin-bottom: 70px">
+            <span style="font-size: 12px">By continuing, you agree to our <a routerLink="/gdpr">Privacy & Cookie Policy</a>.</span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

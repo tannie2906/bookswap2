@@ -1,0 +1,42 @@
+<div class="d-flex justify-content-center">
+  -->
+  <div class="col-8">
+    <div *ngIf="matches">
+      <h2 data-cy="matchesDetailsHeading"><span>Matches</span></h2>
+
+      <hr />
+
+      <jhi-alert-error></jhi-alert-error>
+
+      <jhi-alert></jhi-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span>ID</span></dt>
+        <dd>
+          <span>{{ matches.id }}</span>
+        </dd>
+        <dt><span>User Profile</span></dt>
+        <dd>
+          <div *ngIf="matches.userProfile">
+            <a [routerLink]="['/user-profile', matches.userProfile.id, 'view']">{{ matches.userProfile.id }}</a>
+          </div>
+        </dd>
+        <dt><span>Swap</span></dt>
+        <dd>
+          <span *ngFor="let swap of matches.swaps; let last = last">
+            <a [routerLink]="['/swap', swap.id, 'view']">{{ swap.id }}</a
+            >{{ last ? '' : ', ' }}
+          </span>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span>Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/matches', matches.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span>Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

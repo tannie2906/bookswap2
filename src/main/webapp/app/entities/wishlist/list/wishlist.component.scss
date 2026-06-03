@@ -1,0 +1,42 @@
+/* ==========================================================================
+Wishlist page style - ROLE_ADMIN
+========================================================================== */
+
+@import 'content/scss/global.scss';
+
+.page-heading {
+  margin-top: 30px;
+  padding: 0 50px;
+  font-weight: bold;
+  color: $heading-font-color;
+}
+
+// button style //
+
+.btn-info {
+  background-color: $grey-btn-color;
+  color: black;
+  border: none;
+}
+
+.btn-primary {
+  background-color: $add2wishlist-font-color;
+  color: white;
+  border: none;
+}
+
+// link style //
+
+a {
+  text-decoration: none;
+  color: $add2wishlist-font-color;
+}
+
+// table style //
+.table-header {
+  background-color: white;
+}
+
+tr {
+  background-color: $beige-btn-color;
+}

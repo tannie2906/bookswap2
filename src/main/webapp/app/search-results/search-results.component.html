@@ -1,0 +1,27 @@
+<div class="page-wrapper">
+  <!-- Search results header-->
+  <h1 class="search-text">Search Results</h1>
+
+  <!--search results container-->
+  <div class="search-results-container" *ngIf="searchResults && searchResults.length > 0">
+    <div class="book-container">
+      <div *ngFor="let book of searchResults" class="book-item">
+        <a [routerLink]="['/book', book.id, 'view']">
+          <img [src]="'data:image/jpeg;base64,' + book.bookCover" alt="Book Cover" />
+          <div class="text-container">
+            <h2>{{ book.title }}</h2>
+            <p>{{ book.author }}</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- conditional-->
+  <div class="no-results" *ngIf="!searchResults || searchResults.length === 0">
+    <p>No results found</p>
+    <div class="search-results-page">
+      <button class="add-book-button" (click)="navigateToAddBook()">+Add New Book</button>
+    </div>
+  </div>
+</div>

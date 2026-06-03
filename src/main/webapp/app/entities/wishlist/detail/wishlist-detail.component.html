@@ -1,0 +1,45 @@
+<body>
+  <div *ngIf="wishlist">
+    <!-- Wishlist header -->
+    <h2 class="heading" data-cy="wishlistDetailsHeading"><span>Wishlist</span></h2>
+
+    <div class="d-flex justify-content-center">
+      <!-- Notice -->
+      <div class="notice">
+        <h3>Notice</h3>
+        <p>Please refresh the page once you clicked 'Remove' button.</p>
+      </div>
+    </div>
+
+    <div class="d-flex justify-content-center">
+      <hr />
+    </div>
+
+    <jhi-alert-error></jhi-alert-error>
+
+    <jhi-alert></jhi-alert>
+
+    <!-- Wishlist container -->
+    <div class="book-container">
+      <div *ngFor="let book of wishlist.books; let last = last">
+        <div class="book-item">
+          <a [routerLink]="['/book', book.id, 'view']">
+            <img [src]="'data:image/jpeg;base64,' + book.bookCover" alt="Book Cover" />
+          </a>
+          <h2>{{ book.title }}</h2>
+          <p>{{ book.author }}</p>
+
+          <!-- Remove button -->
+          <button (click)="removeBookFromWishlist(book.id)" type="submit" class="btn btn-warning rounded">
+            <fa-icon icon="trash-can" aria-hidden="true"></fa-icon> Remove
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Back button -->
+    <button type="submit" (click)="previousState()" class="btn btn-info float-end rounded" data-cy="entityDetailsBackButton">
+      <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span>Back</span>
+    </button>
+  </div>
+</body>

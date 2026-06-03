@@ -1,0 +1,48 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="swapRating">
+      <h2 data-cy="swapRatingDetailsHeading"><span>Swap Rating</span></h2>
+
+      <hr />
+
+      <jhi-alert-error></jhi-alert-error>
+
+      <jhi-alert></jhi-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span>ID</span></dt>
+        <dd>
+          <span>{{ swapRating.id }}</span>
+        </dd>
+        <dt><span>User Rating</span></dt>
+        <dd>
+          <span>{{ swapRating.userRating }}</span>
+        </dd>
+        <dt><span>Book Rating</span></dt>
+        <dd>
+          <span>{{ swapRating.bookRating }}</span>
+        </dd>
+        <dt><span>User Profile</span></dt>
+        <dd>
+          <div *ngIf="swapRating.userProfile">
+            <a [routerLink]="['/user-profile', swapRating.userProfile.id, 'view']">{{ swapRating.userProfile.id }}</a>
+          </div>
+        </dd>
+        <dt><span>Swap</span></dt>
+        <dd>
+          <div *ngIf="swapRating.swap">
+            <a [routerLink]="['/swap', swapRating.swap.id, 'view']">{{ swapRating.swap.id }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span>Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/swap-rating', swapRating.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span>Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

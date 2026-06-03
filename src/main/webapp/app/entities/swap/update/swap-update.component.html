@@ -1,0 +1,126 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" role="form" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2 id="jhi-swap-heading" data-cy="SwapCreateUpdateHeading">Create or edit a Swap</h2>
+
+      <div>
+        <jhi-alert-error></jhi-alert-error>
+
+        <div class="row mb-3" *ngIf="editForm.controls.id.value !== null">
+          <label class="form-label" for="field_id">ID</label>
+          <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" for="field_dateMade">Date Made</label>
+          <div class="d-flex">
+            <input
+              id="field_dateMade"
+              data-cy="dateMade"
+              type="datetime-local"
+              class="form-control"
+              name="dateMade"
+              formControlName="dateMade"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" for="field_status">Status</label>
+          <select class="form-control" name="status" formControlName="status" id="field_status" data-cy="status">
+            <option [ngValue]="null"></option>
+            <option *ngFor="let swapStatus of swapStatusValues" [value]="swapStatus">swapStatus</option>
+          </select>
+          <div *ngIf="editForm.get('status')!.invalid && (editForm.get('status')!.dirty || editForm.get('status')!.touched)">
+            <small class="form-text text-danger" *ngIf="editForm.get('status')?.errors?.required"> This field is required. </small>
+          </div>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" for="field_user1rating">User 1 Rating</label>
+          <select
+            class="form-control"
+            id="field_user1rating"
+            data-cy="user1rating"
+            name="user1rating"
+            formControlName="user1rating"
+            [compareWith]="compareSwapRating"
+          >
+            <option [ngValue]="null"></option>
+            <option [ngValue]="swapRatingOption" *ngFor="let swapRatingOption of swapRatingsSharedCollection">
+              {{ swapRatingOption.id }}
+            </option>
+          </select>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" for="field_user2rating">User 2 Rating</label>
+          <select
+            class="form-control"
+            id="field_user2rating"
+            data-cy="user2rating"
+            name="user2rating"
+            formControlName="user2rating"
+            [compareWith]="compareSwapRating"
+          >
+            <option [ngValue]="null"></option>
+            <option [ngValue]="swapRatingOption" *ngFor="let swapRatingOption of swapRatingsSharedCollection">
+              {{ swapRatingOption.id }}
+            </option>
+          </select>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" for="field_pair1">Pair 1</label>
+          <select
+            class="form-control"
+            id="field_pair1"
+            data-cy="pair1"
+            name="pair1"
+            formControlName="pair1"
+            [compareWith]="compareUserBookPair"
+          >
+            <option [ngValue]="null"></option>
+            <option [ngValue]="userBookPairOption" *ngFor="let userBookPairOption of userBookPairsSharedCollection">
+              {{ userBookPairOption.id }}
+            </option>
+          </select>
+        </div>
+
+        <div class="row mb-3">
+          <label class="form-label" for="field_pair2">Pair 2</label>
+          <select
+            class="form-control"
+            id="field_pair2"
+            data-cy="pair2"
+            name="pair2"
+            formControlName="pair2"
+            [compareWith]="compareUserBookPair"
+          >
+            <option [ngValue]="null"></option>
+            <option [ngValue]="userBookPairOption" *ngFor="let userBookPairOption of userBookPairsSharedCollection">
+              {{ userBookPairOption.id }}
+            </option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban"></fa-icon>&nbsp;<span>Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save"></fa-icon>&nbsp;<span>Save</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

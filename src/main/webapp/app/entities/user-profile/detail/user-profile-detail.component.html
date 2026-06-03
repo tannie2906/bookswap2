@@ -1,0 +1,42 @@
+<div class="user-details-container">
+  <div class="user-info">
+    <div class="info-row">
+      <span class="info-label">User Name</span>
+      <span class="info-value">{{ userProfile?.userName }}</span>
+    </div>
+
+    <div class="info-row">
+      <span class="info-label">Email Address</span>
+      <span class="info-value">{{ userProfile?.emailAddress }}</span>
+    </div>
+
+    <div class="info-row">
+      <span class="info-label">Location</span>
+      <span class="info-value">{{ userProfile?.location }}</span>
+    </div>
+
+    <div class="info-row">
+      <span class="info-label">Telephone Number</span>
+      <span class="info-value">{{ userProfile?.telephoneNumber }}</span>
+    </div>
+
+    <div class="info-row">
+      <span class="info-label">Average User Rating</span>
+      <span class="info-value">
+        {{ userProfile?.averageUserRating | number: '1.0-1' }}
+      </span>
+    </div>
+
+    <div class="info-row">
+      <span class="info-label">Average Book Rating</span>
+      <span class="info-value">
+        {{ userProfile?.averageBookRating | number: '1.0-1' }}
+      </span>
+    </div>
+
+    <div class="info-row">
+      <span class="info-label">User</span>
+      <span class="info-value">{{ userProfile?.user?.id }}</span>
+    </div>
+  </div>
+</div>

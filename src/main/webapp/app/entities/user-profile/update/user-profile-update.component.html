@@ -1,0 +1,140 @@
+<style>
+  .delete-button-container {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+  }
+</style>
+
+<div class="page-wrapper">
+  <div class="d-flex justify-content-center">
+    <div class="col-8">
+      <form name="editForm" role="form" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+        <h2 id="jhi-user-profile-heading" data-cy="UserProfileCreateUpdateHeading">Edit User Profile</h2>
+
+        <div>
+          <jhi-alert-error></jhi-alert-error>
+
+          <div class="row mb-3" *ngIf="editForm.controls.id.value !== null">
+            <label class="form-label" for="field_id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+
+          <div class="row mb-3">
+            <label class="form-label" for="field_userName">User Name</label>
+            <input type="text" class="form-control" name="userName" id="field_userName" data-cy="userName" formControlName="userName" />
+            <div *ngIf="editForm.get('userName')!.invalid && (editForm.get('userName')!.dirty || editForm.get('userName')!.touched)">
+              <small class="form-text text-danger" *ngIf="editForm.get('userName')?.errors?.required"> This field is required. </small>
+              <small class="form-text text-danger" *ngIf="editForm.get('userName')?.errors?.minlength">
+                This field is required to be at least 3 characters.
+              </small>
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <label class="form-label" for="field_emailAddress">Email Address</label>
+            <input
+              type="text"
+              class="form-control"
+              name="emailAddress"
+              id="field_emailAddress"
+              data-cy="emailAddress"
+              formControlName="emailAddress"
+            />
+            <div
+              *ngIf="
+                editForm.get('emailAddress')!.invalid && (editForm.get('emailAddress')!.dirty || editForm.get('emailAddress')!.touched)
+              "
+            >
+              <small class="form-text text-danger" *ngIf="editForm.get('emailAddress')?.errors?.required"> This field is required. </small>
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <label class="form-label" for="field_location">Location</label>
+            <input type="text" class="form-control" name="location" id="field_location" data-cy="location" formControlName="location" />
+          </div>
+
+          <div class="row mb-3">
+            <label class="form-label" for="field_telephoneNumber">Telephone Number</label>
+            <input
+              type="text"
+              class="form-control"
+              name="telephoneNumber"
+              id="field_telephoneNumber"
+              data-cy="telephoneNumber"
+              formControlName="telephoneNumber"
+            />
+          </div>
+
+          <div class="row mb-3">
+            <label class="form-label" for="field_profilePicture">Profile Picture</label>
+            <div>
+              <img
+                [src]="'data:' + editForm.get('profilePictureContentType')!.value + ';base64,' + editForm.get('profilePicture')!.value"
+                style="max-height: 100px"
+                *ngIf="editForm.get('profilePicture')!.value"
+                alt="userProfile image"
+              />
+              <div *ngIf="editForm.get('profilePicture')!.value" class="form-text text-danger clearfix">
+                <span class="pull-start"
+                  >{{ editForm.get('profilePictureContentType')!.value }}, {{ byteSize(editForm.get('profilePicture')!.value!) }}</span
+                >
+                <button
+                  type="button"
+                  (click)="clearInputImage('profilePicture', 'profilePictureContentType', 'file_profilePicture')"
+                  class="btn btn-secondary btn-xs pull-end"
+                >
+                  <fa-icon icon="times"></fa-icon>
+                </button>
+              </div>
+              <input
+                type="file"
+                id="file_profilePicture"
+                data-cy="profilePicture"
+                (change)="setFileData($event, 'profilePicture', true)"
+                accept="image/*"
+              />
+            </div>
+            <input
+              type="hidden"
+              class="form-control"
+              name="profilePicture"
+              id="field_profilePicture"
+              data-cy="profilePicture"
+              formControlName="profilePicture"
+            />
+            <input
+              type="hidden"
+              class="form-control"
+              name="profilePictureContentType"
+              id="field_profilePictureContentType"
+              formControlName="profilePictureContentType"
+            />
+          </div>
+        </div>
+
+        <div>
+          <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+            <fa-icon icon="ban"></fa-icon>&nbsp;<span>Cancel</span>
+          </button>
+
+          <button
+            type="submit"
+            id="save-entity"
+            data-cy="entityCreateSaveButton"
+            [disabled]="editForm.invalid || isSaving"
+            class="btn btn-primary"
+          >
+            <fa-icon icon="save"></fa-icon>&nbsp;<span>Save</span>
+          </button>
+        </div>
+      </form>
+      <div class="delete-button-container">
+        <button (click)="confirmDelete()" class="btn btn-danger">
+          <span style="font-size: calc(1.2 * var(--user-font-size))">Delete</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

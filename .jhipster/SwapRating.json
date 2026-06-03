@@ -1,0 +1,43 @@
+{
+  "applications": "*",
+  "changelogDate": "20240301142827",
+  "dto": "no",
+  "embedded": false,
+  "entityTableName": "swap_rating",
+  "fields": [
+    {
+      "fieldName": "userRating",
+      "fieldType": "Float",
+      "fieldValidateRules": ["min", "max"],
+      "fieldValidateRulesMax": "10",
+      "fieldValidateRulesMin": "0"
+    },
+    {
+      "fieldName": "bookRating",
+      "fieldType": "Float",
+      "fieldValidateRules": ["min", "max"],
+      "fieldValidateRulesMax": "10",
+      "fieldValidateRulesMin": "0"
+    }
+  ],
+  "fluentMethods": true,
+  "jpaMetamodelFiltering": false,
+  "name": "SwapRating",
+  "pagination": "no",
+  "readOnly": false,
+  "relationships": [
+    {
+      "otherEntityName": "userProfile",
+      "otherEntityRelationshipName": "swapRating",
+      "relationshipName": "userProfile",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "swap",
+      "otherEntityRelationshipName": "swapRating",
+      "relationshipName": "swap",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "service": "no"
+}

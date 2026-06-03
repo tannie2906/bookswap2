@@ -1,0 +1,112 @@
+<style>
+  /* Define your custom styles for swap ratings */
+  #page-heading[data-cy='SwapRatingHeading'] {
+    font-weight: bold;
+    color: var(--text-color2);
+    padding-top: 30px;
+    padding-left: 50px;
+    padding-right: 50px;
+  }
+</style>
+
+<body>
+  <h2 id="page-heading" data-cy="SwapRatingHeading">
+    <span>Swap Ratings</span>
+
+    <div class="d-flex justify-content-end">
+      <button
+        class="btn btn-info me-2"
+        style="background-color: #e0d2c2; color: black; border-color: #e0d2c2"
+        (click)="load()"
+        [disabled]="isLoading"
+      >
+        <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
+        <span>Refresh list</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error></jhi-alert-error>
+
+  <jhi-alert></jhi-alert>
+
+  <div class="alert alert-warning" style="background-color: #e0d2c2; color: black" id="no-result" *ngIf="swaps?.length === 0">
+    <span>No relevant Swaps</span>
+  </div>
+
+  <div class="table-responsive table-entities" id="entities" *ngIf="swaps && swaps.length > 0">
+    <table class="table table-striped" aria-describedby="page-heading">
+      <tbody>
+        <div class="swap-container" *ngFor="let swap of swaps; trackBy: trackId">
+          <div class="book-item" style="width: 100%; height: 100%" *ngFor="let swapDetails of getGivingBook(swap); trackBy: bookId">
+            <p>You gave</p>
+            <a [routerLink]="['/book', swapDetails.book.id, 'view']">
+              <img [src]="'data:image/jpeg;base64,' + swapDetails.book.bookCover" alt="Book Cover" />
+            </a>
+            <h2>{{ swapDetails.book.title }}</h2>
+            <p>{{ swapDetails.book.author }}</p>
+
+            <div
+              *ngIf="
+                isValidSwapDetails(swapDetails) &&
+                swapDetails.swapRating &&
+                swapDetails.swapRating.userRating &&
+                swapDetails.swapRating.bookRating
+              "
+            >
+              <div class="rating-container">
+                <div class="rating-child">
+                  <label>User Rating</label>
+                  <jhi-rating-circle [rating]="swapDetails.swapRating.userRating"></jhi-rating-circle>
+                </div>
+                <div class="rating-child">
+                  <label>Book Rating</label>
+                  <jhi-rating-circle [rating]="swapDetails.swapRating.bookRating"></jhi-rating-circle>
+                </div>
+              </div>
+            </div>
+            <div *ngIf="!isValidSwapDetails(swapDetails)">
+              <p>No rating yet!</p>
+            </div>
+          </div>
+          <div>
+            <img class="arrow_card" alt="" src="content/images/Bdirectional-arrow.png" style="width: 20vw; max-width: 200px" />
+          </div>
+
+          <div class="book-item" style="width: 100%; height: 100%" *ngFor="let swapDetails of getReceiveBook(swap); trackBy: bookId">
+            <p>You received</p>
+            <a [routerLink]="['/book', swapDetails.book.id, 'view']">
+              <img [src]="'data:image/jpeg;base64,' + swapDetails.book.bookCover" alt="Book Cover" />
+            </a>
+            <h2>{{ swapDetails.book.title }}</h2>
+            <p>{{ swapDetails.book.author }}</p>
+
+            <div
+              *ngIf="
+                isValidSwapDetails(swapDetails) &&
+                swapDetails.swapRating &&
+                swapDetails.swapRating.userRating &&
+                swapDetails.swapRating.bookRating
+              "
+            >
+              <div class="rating-container">
+                <div class="rating-child">
+                  <label>User Rating</label>
+                  <jhi-rating-circle [rating]="swapDetails.swapRating.userRating"></jhi-rating-circle>
+                </div>
+                <div class="rating-child">
+                  <label>Book Rating</label>
+                  <jhi-rating-circle [rating]="swapDetails.swapRating.bookRating"></jhi-rating-circle>
+                </div>
+              </div>
+            </div>
+            <div *ngIf="!isValidSwapDetails(swapDetails)">
+              <p>No rating yet!</p>
+              <jhi-swap-rating-form [swapDetails]="swapDetails"></jhi-swap-rating-form>
+            </div>
+          </div>
+        </div>
+      </tbody>
+    </table>
+  </div>
+</body>

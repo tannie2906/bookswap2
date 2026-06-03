@@ -1,0 +1,22 @@
+<form [formGroup]="review" (submit)="onSubmit()">
+  <table>
+    <tr>
+      <td>
+        <label for="quanity">User rating: </label>
+      </td>
+      <td>
+        <input id="userRating" type="number" min="1" max="10" formControlName="userRating" />
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <label for="quanity">Book rating: </label>
+      </td>
+      <td>
+        <input id="bookRating" type="number" min="1" max="10" formControlName="bookRating" />
+      </td>
+    </tr>
+  </table>
+  <button type="submit" class="btn btn-submit">Submit</button>
+  <button type="button" (click)="onReset()" class="btn btn-warning float-right">Reset</button>
+</form>

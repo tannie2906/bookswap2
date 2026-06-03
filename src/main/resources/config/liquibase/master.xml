@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <property name="now" value="now()" dbms="h2"/>
+    <property name="floatType" value="float4" dbms="h2"/>
+    <property name="uuidType" value="uuid" dbms="h2"/>
+    <property name="datetimeType" value="datetime" dbms="h2"/>
+    <property name="clobType" value="longvarchar" dbms="h2"/>
+    <property name="blobType" value="blob" dbms="h2"/>
+    <property name="now" value="current_timestamp" dbms="postgresql"/>
+    <property name="floatType" value="float4" dbms="postgresql"/>
+    <property name="clobType" value="longvarchar" dbms="postgresql"/>
+    <property name="blobType" value="bytea" dbms="postgresql"/>
+    <property name="uuidType" value="uuid" dbms="postgresql"/>
+    <property name="datetimeType" value="datetime" dbms="postgresql"/>
+
+    <include file="config/liquibase/changelog/00000000000000_initial_schema.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20240301142823_added_entity_UserProfile.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20240301142824_added_entity_Book.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20240301142825_added_entity_UserBookPair.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20240301142826_added_entity_Swap.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20240301142827_added_entity_SwapRating.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20240301142828_added_entity_Wishlist.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20240301142829_added_entity_Swaplist.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20240301142830_added_entity_Matches.xml" relativeToChangelogFile="false"/>
+    <!-- jhipster-needle-liquibase-add-changelog - JHipster will add liquibase changelogs here -->
+    <include file="config/liquibase/changelog/20240301142823_added_entity_constraints_UserProfile.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20240301142825_added_entity_constraints_UserBookPair.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20240301142826_added_entity_constraints_Swap.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20240301142827_added_entity_constraints_SwapRating.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20240301142828_added_entity_constraints_Wishlist.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20240301142829_added_entity_constraints_Swaplist.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20240301142830_added_entity_constraints_Matches.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20240318_added_view_count_to_book.xml" relativeToChangelogFile="false"/>
+
+    <!-- jhipster-needle-liquibase-add-constraints-changelog - JHipster will add liquibase constraints changelogs here -->
+    <!-- jhipster-needle-liquibase-add-incremental-changelog - JHipster will add incremental liquibase changelogs here -->
+</databaseChangeLog>

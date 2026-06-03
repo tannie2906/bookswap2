@@ -1,0 +1,95 @@
+{
+  "applications": "*",
+  "changelogDate": "20240301142823",
+  "dto": "no",
+  "embedded": false,
+  "entityTableName": "user_profile",
+  "fields": [
+    {
+      "fieldName": "userName",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "minlength"],
+      "fieldValidateRulesMinlength": "3"
+    },
+    {
+      "fieldName": "emailAddress",
+      "fieldType": "String",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "location",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "telephoneNumber",
+      "fieldType": "String"
+    },
+    {
+      "fieldName": "averageUserRating",
+      "fieldType": "Float",
+      "fieldValidateRules": ["min", "max"],
+      "fieldValidateRulesMax": "10",
+      "fieldValidateRulesMin": "0"
+    },
+    {
+      "fieldName": "averageBookRating",
+      "fieldType": "Float",
+      "fieldValidateRules": ["min", "max"],
+      "fieldValidateRulesMax": "10",
+      "fieldValidateRulesMin": "0"
+    },
+    {
+      "fieldName": "profilePicture",
+      "fieldType": "byte[]",
+      "fieldTypeBlobContent": "image"
+    }
+  ],
+  "fluentMethods": true,
+  "jpaMetamodelFiltering": false,
+  "name": "UserProfile",
+  "pagination": "no",
+  "readOnly": false,
+  "relationships": [
+    {
+      "otherEntityName": "user",
+      "otherEntityRelationshipName": "userProfile",
+      "ownerSide": true,
+      "relationshipName": "user",
+      "relationshipType": "one-to-one"
+    },
+    {
+      "otherEntityName": "userBookPair",
+      "otherEntityRelationshipName": "userProfile",
+      "relationshipName": "userBookPair",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityName": "wishlist",
+      "otherEntityRelationshipName": "userProfile",
+      "ownerSide": false,
+      "relationshipName": "wishlist",
+      "relationshipType": "one-to-one"
+    },
+    {
+      "otherEntityName": "swaplist",
+      "otherEntityRelationshipName": "userProfile",
+      "ownerSide": false,
+      "relationshipName": "swaplist",
+      "relationshipType": "one-to-one"
+    },
+    {
+      "otherEntityName": "matches",
+      "otherEntityRelationshipName": "userProfile",
+      "ownerSide": false,
+      "relationshipName": "matches",
+      "relationshipType": "one-to-one"
+    },
+    {
+      "otherEntityName": "swapRating",
+      "otherEntityRelationshipName": "userProfile",
+      "relationshipName": "swapRating",
+      "relationshipType": "one-to-many"
+    }
+  ],
+  "service": "no"
+}

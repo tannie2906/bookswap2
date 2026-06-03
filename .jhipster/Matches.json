@@ -1,0 +1,30 @@
+{
+  "applications": "*",
+  "changelogDate": "20240301142830",
+  "dto": "no",
+  "embedded": false,
+  "entityTableName": "matches",
+  "fields": [],
+  "fluentMethods": true,
+  "jpaMetamodelFiltering": false,
+  "name": "Matches",
+  "pagination": "no",
+  "readOnly": false,
+  "relationships": [
+    {
+      "otherEntityName": "userProfile",
+      "otherEntityRelationshipName": "matches",
+      "ownerSide": true,
+      "relationshipName": "userProfile",
+      "relationshipType": "one-to-one"
+    },
+    {
+      "otherEntityName": "swap",
+      "otherEntityRelationshipName": "matches",
+      "ownerSide": true,
+      "relationshipName": "swap",
+      "relationshipType": "many-to-many"
+    }
+  ],
+  "service": "no"
+}

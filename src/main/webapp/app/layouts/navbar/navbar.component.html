@@ -1,0 +1,399 @@
+<nav data-cy="navbar" class="navbar navbar-light navbar-expand-md bg-light" xmlns="http://www.w3.org/1999/html">
+  <div class="container-fluid">
+    <a class="navbar-brand logo" routerLink="/" (click)="collapseNavbar()">
+      <span class="logo-img"></span>
+    </a>
+
+    <!--    <div style="position: absolute; top: 56px; margin-left: 20px; display: flex">-->
+    <!--      <div class="nav-item" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" style="list-style-type: none">-->
+    <!--        <a class="nav-link home" routerLink="/" (click)="collapseNavbar()">-->
+    <!--          <div style="color: black">-->
+    <!--            <span class="text">-->
+    <!--              &lt;!&ndash;              <fa-icon icon="home"></fa-icon>&ndash;&gt;-->
+    <!--              Home-->
+    <!--            </span>-->
+    <!--          </div>-->
+    <!--        </a>-->
+    <!--      </div>-->
+    <!--      <div class="vertical-line"></div>-->
+    <li class="nav-item" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" style="list-style-type: none">
+      <a class="nav-link home home-style" routerLink="/" (click)="collapseNavbar()">
+        <div style="position: absolute; left: 100px; top: 56px; color: var(--text-color)">
+          <span class="text">
+            <!--              <fa-icon icon="home"></fa-icon>-->
+            Home
+          </span>
+        </div>
+      </a>
+    </li>
+    <div class="vertical-line"></div>
+
+    <!--    <div class="nav-item" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" style="list-style-type: none">-->
+    <!--        <a class="nav-link home" routerLink="/matches" (click)="collapseNavbar()">-->
+    <!--          <div style="color: black">-->
+    <!--            <span class="text">-->
+    <!--              &lt;!&ndash;              <fa-icon icon="home"></fa-icon>&ndash;&gt;-->
+    <!--              Matches-->
+    <!--            </span>-->
+    <!--          </div>-->
+    <!--        </a>-->
+    <!--      </div>-->
+    <!--    </div>-->
+    <li class="nav-item" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" style="list-style-type: none">
+      <a class="nav-link home matches-style" routerLink="/matches" (click)="collapseNavbar()">
+        <div style="position: absolute; left: 198px; top: 56px; color: var(--text-color)">
+          <span class="text">
+            <!--              <fa-icon icon="home"></fa-icon>-->
+            Matches
+          </span>
+        </div>
+      </a>
+    </li>
+
+    <form class="search-bar" (ngSubmit)="search()">
+      <input type="search" placeholder="title, author, genre, ISBN" aria-label="Search" [(ngModel)]="searchTerm" name="searchTerm" />
+      <button type="submit"><img alt="search img" src="content/images/search.png.webp" /></button>
+    </form>
+
+    <!--    <a-->
+    <!--      class="navbar-toggler d-lg-none" style="display: none"-->
+    <!--      href="javascript:void(0);"-->
+    <!--      data-toggle="collapse"-->
+    <!--      data-target="#navbarResponsive"-->
+    <!--      aria-controls="navbarResponsive"-->
+    <!--      aria-expanded="false"-->
+    <!--      aria-label="Toggle navigation"-->
+    <!--      (click)="toggleNavbar()"-->
+    <!--    >-->
+    <!--      <fa-icon icon="bars"></fa-icon>-->
+    <!--    </a>-->
+
+    <!--    <div class="navbar-collapse collapse" id="navbarResponsive" [ngbCollapse]="isNavbarCollapsed" [ngSwitch]="account !== null">-->
+    <div class="navbar-collapse" id="navbarResponsive" [ngSwitch]="account !== null">
+      <ul class="navbar-nav ms-auto" style="margin-bottom: 55px">
+        <!--        <li class="nav-item" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">-->
+        <!--          <a class="nav-link" routerLink="/" (click)="collapseNavbar()">-->
+        <!--            <span>-->
+        <!--              <fa-icon icon="home"></fa-icon>-->
+        <!--              <span>Home</span>-->
+        <!--            </span>-->
+        <!--          </a>-->
+        <!--        </li>-->
+        <!-- jhipster-needle-add-element-to-menu - JHipster will add new menu items here -->
+
+        <!--        <li class="nav-item" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">-->
+        <!--          <a class="nav-link" routerLink="/swaplist" (click)="collapseNavbar()">-->
+        <!--            <span>-->
+        <!--              <fa-icon icon="book"></fa-icon>-->
+        <!--              <span>Swaplist</span>-->
+        <!--            </span>-->
+        <!--          </a>-->
+        <!--        </li>-->
+        <!--        <li class="nav-item" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">-->
+        <!--          <a class="nav-link" routerLink="/matches" (click)="collapseNavbar()">-->
+        <!--            <span>-->
+        <!--              <fa-icon icon="plus"></fa-icon>-->
+        <!--              <span>Matches</span>-->
+        <!--            </span>-->
+        <!--          </a>-->
+        <!--        </li>-->
+        <!--        <li class="nav-item" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" *ngIf="isAuthenticated() && swaplist">-->
+        <!--          <a class="nav-link" [routerLink] ="['/swaplist', swaplist.id, 'view']" (click)="collapseNavbar()">-->
+        <!--            <span>-->
+        <!--              <fa-icon icon="book"></fa-icon>-->
+        <!--              <span>Swaplist</span>-->
+        <!--            </span>-->
+        <!--          </a>-->
+        <!--        </li>-->
+
+        <li
+          *jhiHasAnyAuthority="'ROLE_ADMIN'"
+          ngbDropdown
+          class="nav-item dropdown pointer"
+          display="dynamic"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+        >
+          <a class="nav-link dropdown-toggle" ngbDropdownToggle href="javascript:void(0);" id="entity-menu" data-cy="entity">
+            <span>
+              <fa-icon icon="th-list"></fa-icon>
+              <span>Entities</span>
+            </span>
+          </a>
+          <ul class="dropdown-menu" ngbDropdownMenu aria-labelledby="entity-menu">
+            <li>
+              <a
+                class="dropdown-item"
+                routerLink="book"
+                routerLinkActive="active"
+                [routerLinkActiveOptions]="{ exact: true }"
+                (click)="collapseNavbar()"
+              >
+                <fa-icon icon="asterisk" [fixedWidth]="true"></fa-icon>
+                <span>Book</span>
+              </a>
+            </li>
+            <li>
+              <a
+                class="dropdown-item"
+                routerLink="user-book-pair"
+                routerLinkActive="active"
+                [routerLinkActiveOptions]="{ exact: true }"
+                (click)="collapseNavbar()"
+              >
+                <fa-icon icon="asterisk" [fixedWidth]="true"></fa-icon>
+                <span>User Book Pair</span>
+              </a>
+            </li>
+            <li>
+              <a
+                class="dropdown-item"
+                routerLink="swap"
+                routerLinkActive="active"
+                [routerLinkActiveOptions]="{ exact: true }"
+                (click)="collapseNavbar()"
+              >
+                <fa-icon icon="asterisk" [fixedWidth]="true"></fa-icon>
+                <span>Swap</span>
+              </a>
+            </li>
+            <li>
+              <a
+                class="dropdown-item"
+                routerLink="swap-rating"
+                routerLinkActive="active"
+                [routerLinkActiveOptions]="{ exact: true }"
+                (click)="collapseNavbar()"
+              >
+                <fa-icon icon="asterisk" [fixedWidth]="true"></fa-icon>
+                <span>Swap Rating</span>
+              </a>
+            </li>
+            <li>
+              <a
+                class="dropdown-item"
+                routerLink="swaplist"
+                routerLinkActive="active"
+                [routerLinkActiveOptions]="{ exact: true }"
+                (click)="collapseNavbar()"
+              >
+                <fa-icon icon="asterisk" [fixedWidth]="true"></fa-icon>
+                <span>Swaplist</span>
+              </a>
+            </li>
+            <!-- previously wishlist's here -->
+            <!-- previously swaplist and matches here -->
+            <!-- jhipster-needle-add-entity-to-menu - JHipster will add entities to the menu here -->
+          </ul>
+        </li>
+        <li
+          *jhiHasAnyAuthority="'ROLE_ADMIN'"
+          ngbDropdown
+          class="nav-item dropdown pointer"
+          display="dynamic"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+        >
+          <a class="nav-link dropdown-toggle" ngbDropdownToggle href="javascript:void(0);" id="admin-menu" data-cy="adminMenu">
+            <span>
+              <fa-icon icon="users-cog"></fa-icon>
+              <span>Administration</span>
+            </span>
+          </a>
+          <ul class="dropdown-menu" ngbDropdownMenu aria-labelledby="admin-menu">
+            <li>
+              <a class="dropdown-item" routerLink="admin/user-management" routerLinkActive="active" (click)="collapseNavbar()">
+                <fa-icon icon="users" [fixedWidth]="true"></fa-icon>
+                <span>User management</span>
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item" routerLink="admin/metrics" routerLinkActive="active" (click)="collapseNavbar()">
+                <fa-icon icon="tachometer-alt" [fixedWidth]="true"></fa-icon>
+                <span>Metrics</span>
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item" routerLink="admin/health" routerLinkActive="active" (click)="collapseNavbar()">
+                <fa-icon icon="heart" [fixedWidth]="true"></fa-icon>
+                <span>Health</span>
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item" routerLink="admin/configuration" routerLinkActive="active" (click)="collapseNavbar()">
+                <fa-icon icon="cogs" [fixedWidth]="true"></fa-icon>
+                <span>Configuration</span>
+              </a>
+            </li>
+            <li>
+              <a class="dropdown-item" routerLink="admin/logs" routerLinkActive="active" (click)="collapseNavbar()">
+                <fa-icon icon="tasks" [fixedWidth]="true"></fa-icon>
+                <span>Logs</span>
+              </a>
+            </li>
+            <li *ngIf="openAPIEnabled">
+              <a class="dropdown-item" routerLink="admin/docs" routerLinkActive="active" (click)="collapseNavbar()">
+                <fa-icon icon="book" [fixedWidth]="true"></fa-icon>
+                <span>API</span>
+              </a>
+            </li>
+            <!-- jhipster-needle-add-element-to-admin-menu - JHipster will add entities to the admin menu here -->
+            <li *ngIf="!inProduction">
+              <a class="dropdown-item" href="./h2-console/" target="_tab" (click)="collapseNavbar()">
+                <fa-icon icon="database" [fixedWidth]="true"></fa-icon>
+                <span>Database</span>
+              </a>
+            </li>
+          </ul>
+        </li>
+        <li
+          ngbDropdown
+          class="nav-item dropdown pointer"
+          display="dynamic"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+        >
+          <a
+            class="nav-link dropdown-toggle account-style"
+            ngbDropdownToggle
+            href="javascript:void(0);"
+            id="account-menu"
+            data-cy="accountMenu"
+          >
+            <span *ngIf="!account?.imageUrl" class="account-text">
+              <fa-icon icon="user"></fa-icon>
+              <span>Account</span>
+            </span>
+            <span *ngIf="account?.imageUrl">
+              <img [src]="account!.imageUrl" class="profile-image rounded-circle" alt="Avatar" />
+            </span>
+          </a>
+          <ul class="dropdown-menu" ngbDropdownMenu aria-labelledby="account-menu">
+            <li *jhiHasAnyAuthority="'ROLE_ADMIN'">
+              <a
+                class="dropdown-item"
+                routerLink="/user-profile"
+                routerLinkActive="active"
+                [routerLinkActiveOptions]="{ exact: true }"
+                (click)="collapseNavbar()"
+              >
+                <fa-icon icon="user" [fixedWidth]="true"></fa-icon>
+                <span>Profile</span>
+              </a>
+            </li>
+            <li *ngIf="isAuthenticated() && userProfile">
+              <a
+                class="dropdown-item"
+                [routerLink]="['/user-profile', userProfile.id, 'view']"
+                routerLinkActive="active"
+                [routerLinkActiveOptions]="{ exact: true }"
+                (click)="collapseNavbar()"
+              >
+                <fa-icon icon="user" [fixedWidth]="true"></fa-icon>
+                <span>My Profile</span>
+              </a>
+            </li>
+            <li *ngIf="isAuthenticated() && userProfile">
+              <a
+                class="dropdown-item"
+                routerLink="/swap-rating"
+                routerLinkActive="active"
+                [routerLinkActiveOptions]="{ exact: true }"
+                (click)="collapseNavbar()"
+              >
+                <fa-icon icon="star" [fixedWidth]="true"></fa-icon>
+                <span>My Ratings</span>
+              </a>
+            </li>
+            <li *jhiHasAnyAuthority="'ROLE_ADMIN'">
+              <a
+                class="dropdown-item"
+                routerLink="wishlist"
+                routerLinkActive="active"
+                [routerLinkActiveOptions]="{ exact: true }"
+                (click)="collapseNavbar()"
+              >
+                <fa-icon icon="asterisk" [fixedWidth]="true"></fa-icon>
+                <span>Wishlist</span>
+              </a>
+            </li>
+            <li *ngIf="isAuthenticated() && wishlist">
+              <a
+                class="dropdown-item"
+                [routerLink]="['/wishlist', wishlist.id, 'view']"
+                routerLinkActive="active"
+                [routerLinkActiveOptions]="{ exact: true }"
+                (click)="collapseNavbar()"
+              >
+                <fa-icon icon="heart" [fixedWidth]="true"></fa-icon>
+                <span>My Wishlist</span>
+              </a>
+            </li>
+
+            <li *ngIf="isAuthenticated() && swaplist">
+              <a
+                class="dropdown-item"
+                [routerLink]="['/swaplist', swaplist.id, 'view']"
+                routerLinkActive="active"
+                [routerLinkActiveOptions]="{ exact: true }"
+                (click)="collapseNavbar()"
+              >
+                <fa-icon icon="book" [fixedWidth]="true"></fa-icon>
+                <span>My Swaplist</span>
+              </a>
+            </li>
+
+            <li *ngSwitchCase="true">
+              <a
+                class="dropdown-item"
+                routerLink="account/settings"
+                routerLinkActive="active"
+                (click)="collapseNavbar()"
+                data-cy="settings"
+              >
+                <fa-icon icon="wrench" [fixedWidth]="true"></fa-icon>
+                <span>Settings</span>
+              </a>
+            </li>
+            <li *ngSwitchCase="true">
+              <a
+                class="dropdown-item"
+                routerLink="account/password"
+                routerLinkActive="active"
+                (click)="collapseNavbar()"
+                data-cy="passwordItem"
+              >
+                <fa-icon icon="lock" [fixedWidth]="true"></fa-icon>
+                <span>Password</span>
+              </a>
+            </li>
+            <li *ngSwitchCase="true">
+              <a class="dropdown-item" (click)="logout()" id="logout" data-cy="logout">
+                <fa-icon icon="sign-out-alt" [fixedWidth]="true"></fa-icon>
+                <span>Sign out</span>
+              </a>
+            </li>
+            <li *ngSwitchCase="false">
+              <a class="dropdown-item" (click)="login()" id="login" data-cy="login">
+                <fa-icon icon="sign-in-alt" [fixedWidth]="true"></fa-icon>
+                <span>Sign in</span>
+              </a>
+            </li>
+            <li *ngSwitchCase="false">
+              <a
+                class="dropdown-item"
+                routerLink="account/register"
+                routerLinkActive="active"
+                (click)="collapseNavbar()"
+                data-cy="register"
+              >
+                <fa-icon icon="user-plus" [fixedWidth]="true"></fa-icon>
+                <span>Register</span>
+              </a>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>

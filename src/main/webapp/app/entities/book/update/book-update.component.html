@@ -1,0 +1,186 @@
+<div class="page-wrapper">
+  <div class="container">
+    <div style="padding-top: 30px; padding-bottom: 10px">
+      <h2 id="jhi-book-heading" data-cy="BookCreateUpdateHeading" class="mb-3">Add a Book</h2>
+    </div>
+    <form name="editForm" role="form" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <jhi-alert-error></jhi-alert-error>
+      <div class="row mb-3" *ngIf="editForm.controls.id.value !== null">
+        <!--      <label class="form-label" for="field_id">ID</label>-->
+        <!--      <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />-->
+      </div>
+
+      <div class="row mb-3">
+        <div class="col-md-5 mx-md-3">
+          <!--        Fields like Title, Author, Year, and Format-->
+          <div class="row mb-3">
+            <label class="form-label" for="field_title">Title<span style="color: red">*</span></label>
+            <input type="text" class="form-control" name="title" id="field_title" data-cy="title" formControlName="title" />
+            <div *ngIf="editForm.get('title')!.invalid && (editForm.get('title')!.dirty || editForm.get('title')!.touched)">
+              <small class="form-text text-danger" *ngIf="editForm.get('title')?.errors?.required"> This field is required. </small>
+              <small class="form-text text-danger" *ngIf="editForm.get('title')?.errors?.minlength">
+                This field is required to be at least 1 characters.
+              </small>
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <label class="form-label" for="field_author">Author<span style="color: red">*</span></label>
+            <input type="text" class="form-control" name="author" id="field_author" data-cy="author" formControlName="author" />
+            <div *ngIf="editForm.get('author')!.invalid && (editForm.get('author')!.dirty || editForm.get('author')!.touched)">
+              <small class="form-text text-danger" *ngIf="editForm.get('author')?.errors?.required"> This field is required. </small>
+              <small class="form-text text-danger" *ngIf="editForm.get('author')?.errors?.minlength">
+                This field is required to be at least 1 characters.
+              </small>
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <label class="form-label" for="field_yearPublished">Year Published</label>
+            <input
+              type="number"
+              class="form-control"
+              name="yearPublished"
+              id="field_yearPublished"
+              data-cy="yearPublished"
+              formControlName="yearPublished"
+            />
+            <div
+              *ngIf="
+                editForm.get('yearPublished')!.invalid && (editForm.get('yearPublished')!.dirty || editForm.get('yearPublished')!.touched)
+              "
+            >
+              <small class="form-text text-danger" *ngIf="editForm.get('yearPublished')?.errors?.min">
+                This field should be at least 0.
+              </small>
+              <small class="form-text text-danger" *ngIf="editForm.get('yearPublished')?.errors?.max">
+                This field cannot be more than 2024.
+              </small>
+              <small class="form-text text-danger" [hidden]="!editForm.get('yearPublished')?.errors?.number">
+                This field should be a number.
+              </small>
+            </div>
+          </div>
+
+          <div class="row mb-3">
+            <label class="form-label" for="field_format">Format<span style="color: red">*</span></label>
+            <select class="form-control form-format" name="format" formControlName="format" id="field_format" data-cy="format">
+              <option [ngValue]="null"></option>
+              <option *ngFor="let format of formatValues" [value]="format">{{ format }}</option>
+            </select>
+            <div *ngIf="editForm.get('format')!.invalid && (editForm.get('format')!.dirty || editForm.get('format')!.touched)">
+              <small class="form-text text-danger" *ngIf="editForm.get('format')?.errors?.required"> This field is required. </small>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-5 mx-md-3">
+          <div class="row mb-3">
+            <label class="form-label" for="field_bookPages">Book Pages</label>
+            <input
+              type="number"
+              class="form-control"
+              name="bookPages"
+              id="field_bookPages"
+              data-cy="bookPages"
+              formControlName="bookPages"
+            />
+          </div>
+
+          <div class="row mb-3">
+            <label class="form-label" for="field_publisher">Publisher</label>
+            <input type="text" class="form-control" name="publisher" id="field_publisher" data-cy="publisher" formControlName="publisher" />
+          </div>
+
+          <div class="row mb-3">
+            <label class="form-label" for="field_isbn">ISBN</label>
+            <input type="text" class="form-control" name="isbn" id="field_isbn" data-cy="isbn" formControlName="isbn" />
+          </div>
+
+          <div class="row mb-3">
+            <label class="form-label" for="field_genre">Genre</label>
+            <input type="text" class="form-control" name="genre" id="field_genre" data-cy="genre" formControlName="genre" />
+          </div>
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <div class="col-md-10 mx-md-2">
+          <label class="form-label" for="field_description">Description<span style="color: red">*</span></label>
+          <textarea
+            class="form-control form-desc"
+            name="description"
+            id="field_description"
+            data-cy="description"
+            formControlName="description"
+          ></textarea>
+          <div *ngIf="editForm.get('description')!.invalid && (editForm.get('description')!.dirty || editForm.get('description')!.touched)">
+            <small class="form-text text-danger" *ngIf="editForm.get('description')?.errors?.required"> This field is required. </small>
+          </div>
+        </div>
+      </div>
+
+      <div class="row mb-3">
+        <div class="col-md-6 mx-md-2">
+          <label class="form-label" for="field_bookCover">Book Cover<span style="color: red">*</span></label>
+          <div>
+            <img
+              [src]="'data:' + editForm.get('bookCoverContentType')!.value + ';base64,' + editForm.get('bookCover')!.value"
+              style="max-height: 100px"
+              *ngIf="editForm.get('bookCover')!.value"
+              alt="book image"
+            />
+            <div *ngIf="editForm.get('bookCover')!.value" class="form-text text-danger clearfix">
+              <span class="pull-start book-type"
+                >{{ editForm.get('bookCoverContentType')!.value }}, {{ byteSize(editForm.get('bookCover')!.value!) }}</span
+              >
+              <button
+                type="button"
+                (click)="clearInputImage('bookCover', 'bookCoverContentType', 'file_bookCover')"
+                class="btn btn-secondary btn-xs pull-end"
+              >
+                <fa-icon icon="times"></fa-icon>
+              </button>
+            </div>
+            <input type="file" id="file_bookCover" data-cy="bookCover" (change)="setFileData($event, 'bookCover', true)" accept="image/*" />
+          </div>
+          <input type="hidden" class="form-control" name="bookCover" id="field_bookCover" data-cy="bookCover" formControlName="bookCover" />
+          <input
+            type="hidden"
+            class="form-control"
+            name="bookCoverContentType"
+            id="field_bookCoverContentType"
+            formControlName="bookCoverContentType"
+          />
+          <div *ngIf="editForm.get('bookCover')!.invalid && (editForm.get('bookCover')!.dirty || editForm.get('bookCover')!.touched)">
+            <small class="form-text text-danger" *ngIf="editForm.get('bookCover')?.errors?.required"> This field is required. </small>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <button
+          type="button"
+          id="cancel-save"
+          data-cy="entityCreateCancelButton"
+          class="btn btn-secondary float-end rounded"
+          style="min-width: 90px"
+          (click)="previousState()"
+        >
+          <span style="font-family: Arial, sans-serif; color: black">Cancel</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving"
+          class="btn btn-primary float-end rounded"
+          style="min-width: 90px; margin-right: 10px"
+        >
+          <span style="font-family: Arial, sans-serif; color: black">Add</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

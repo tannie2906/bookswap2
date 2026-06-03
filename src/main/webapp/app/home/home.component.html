@@ -1,0 +1,51 @@
+<body>
+  <header>
+    <!--Swap Reads Banner-->
+    <div class="banner">
+      <img src="./content/images/Screenshot 2024-03-25 at 2.05.20 AM.png" alt="swap reads intro" />
+    </div>
+  </header>
+
+  <!--Trending Books section-->
+  <h1 class="text trending-text">Trending Books</h1>
+
+  <!--Trending Books book-container-->
+  <div class="trending-books-container">
+    <div class="button-container">
+      <button class="button" (click)="scrollLeft()">
+        <img src="./content/images/Screenshot (22).png" alt="Left Arrow" />
+      </button>
+    </div>
+    <div class="trending-book-list" #bookList>
+      <div *ngFor="let book of trendingBooks" class="trending-book-item">
+        <!--        <a [routerLink]="['/book', book.id, 'view']">-->
+        <a (click)="viewBook(book.id); $event.stopPropagation()" (keydown.enter)="viewBook(book.id); $event.stopPropagation()" tabindex="0">
+          <img [src]="'data:image/jpeg;base64,' + book.bookCover" alt="Book Cover" />
+        </a>
+        <h2>{{ book.title }}</h2>
+        <p>{{ book.author }}</p>
+      </div>
+    </div>
+    <div class="button-container">
+      <button class="button" (click)="scrollRight()">
+        <img src="./content/images/Screenshot (23).png" alt="Right Arrow" />
+      </button>
+    </div>
+  </div>
+
+  <h1 class="text trending-text">Books On Offer</h1>
+
+  <!--Books On Offer book-container-->
+  <div class="book-container">
+    <div *ngFor="let book of books">
+      <div class="book-item">
+        <!--        <a [routerLink]="['/book', book.id, 'view']">-->
+        <a (click)="viewBook(book.id); $event.stopPropagation()" (keydown.enter)="viewBook(book.id); $event.stopPropagation()" tabindex="0">
+          <img [src]="'data:image/jpeg;base64,' + book.bookCover" alt="Book Cover" />
+        </a>
+        <h2>{{ book.title }}</h2>
+        <p>{{ book.author }}</p>
+      </div>
+    </div>
+  </div>
+</body>

@@ -1,0 +1,300 @@
+@import 'bootstrap-variables';
+@import '~bootstrap/scss/functions';
+@import '~bootswatch/dist/flatly/variables';
+@import '~bootstrap/scss/variables';
+
+/* ==============================================================
+Bootstrap tweaks
+===============================================================*/
+
+$base-color: #f4f4f4;
+$beige-btn-color: #e0d2c2;
+$grey-btn-color: #d2d2d2;
+$grey-details-color: #ececec;
+$add2wishlist-font-color: #af1b3f;
+$heading-font-color: #545454;
+
+body,
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 300;
+}
+
+a:hover {
+  /* make sure browsers use the pointer cursor for anchors, even with no href */
+  cursor: pointer;
+}
+
+.dropdown-item:hover {
+  color: $dropdown-link-hover-color;
+}
+
+/* ==========================================================================
+Browser Upgrade Prompt
+========================================================================== */
+.browserupgrade {
+  margin: 0.2em 0;
+  background: #ccc;
+  color: #000;
+  padding: 0.2em 0;
+}
+
+/* ==========================================================================
+Generic styles
+========================================================================== */
+
+/* other generic styles */
+
+.jh-card {
+  //padding: 1.5%;
+  //margin-top: 20px;
+  //border: none;
+
+  padding: 0%;
+  margin-top: 0px;
+  border: none;
+  // background-color: #f4f4f4;
+  background-color: var(--background-color);
+}
+
+.jh-card.homepage {
+  position: relative;
+  padding: 50%;
+  margin-top: 20px;
+  border: none;
+  background-color: #f4f4f4;
+}
+
+//.jh-card.homepage .banner {
+//  position: absolute;
+//  top: 40px;
+//  left: 20px;
+//  width: 1225px;
+//  height: 290px;
+//  background: url('../../content/images/Screenshot (7).png') no-repeat center top;
+//}
+//
+
+.search-bar {
+  position: absolute;
+  top: 0px;
+  left: 940px;
+  width: 300px;
+  height: 30px;
+  background-color: #f2f2f2;
+  border: 1px solid #ccc;
+  padding: 5px;
+  border-radius: 5px;
+}
+
+body {
+  background-color: #f4f4f4;
+  font-family: 'Mulish', Arial, Helvetica, sans-serif;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+.error {
+  color: white;
+  background-color: darkred;
+}
+
+.pad {
+  padding: 10px;
+}
+
+.w-40 {
+  width: 40% !important;
+}
+
+.w-60 {
+  width: 60% !important;
+}
+
+.break {
+  white-space: normal;
+  word-break: break-all;
+}
+
+.form-control {
+  background-color: #fff;
+}
+
+.readonly {
+  background-color: #eee;
+  opacity: 1;
+}
+
+.footer {
+  border-top: 1px solid rgba(0, 0, 0, 0.125);
+}
+
+.hand,
+[jhisortby] {
+  cursor: pointer;
+}
+
+:root {
+  --user-font-size: 1rem;
+}
+
+/* ==========================================================================
+mode theme screen
+========================================================================== */
+:root {
+  --background-color: #f4f4f4; /* Light mode background color */
+  --background-color1: #f4f4f4;
+  --text-color: #000000; /* Light mode text color */
+  --text-color1: #696969ff;
+  --text-color2: #545454ff;
+  --container-bg: #ececec;
+}
+
+[data-theme='dark'] {
+  --background-color: #333333; /* Dark mode background color */
+  --background-color1: #333334;
+  --text-color: #ffffff; /* Dark mode text color */
+  --text-color1: #ffffff;
+  --text-color2: rgba(255, 255, 255, 0.7);
+  --container-bg: #2c2c2c;
+}
+
+/* Apply the theme variables */
+body {
+  background-color: var(--background-color);
+  color: var(--text-color);
+}
+
+/* styles.scss */
+.page-wrapper {
+  background-color: var(--background-color);
+  color: var(--text-color);
+}
+
+/* ==========================================================================
+Custom alerts for notification
+========================================================================== */
+.alerts {
+  .alert {
+    text-overflow: ellipsis;
+    pre {
+      background: none;
+      border: none;
+      font: inherit;
+      color: inherit;
+      padding: 0;
+      margin: 0;
+    }
+    .popover pre {
+      font-size: 10px;
+    }
+  }
+  .jhi-toast {
+    position: fixed;
+    width: 100%;
+    &.left {
+      left: 5px;
+    }
+    &.right {
+      right: 5px;
+    }
+    &.top {
+      top: 55px;
+    }
+    &.bottom {
+      bottom: 55px;
+    }
+  }
+}
+
+@media screen and (min-width: 480px) {
+  .alerts .jhi-toast {
+    width: 50%;
+  }
+}
+
+/* ==========================================================================
+entity list page css
+========================================================================== */
+
+.table-entities thead th .d-flex > * {
+  margin: auto 0;
+}
+
+/* ==========================================================================
+entity detail page css
+========================================================================== */
+.row-md.jh-entity-details {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 10px;
+  line-height: 1.5;
+  background-color: #f4f4f4;
+}
+
+@media screen and (min-width: 768px) {
+  .row-md.jh-entity-details > {
+    dt {
+      float: left;
+      overflow: hidden;
+      clear: left;
+      text-align: right;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      padding: 0.5em 0;
+      background-color: #f4f4f4;
+    }
+    dd {
+      border-bottom: 1px solid #f4f4f4;
+      padding: 0.5em 0;
+      margin-left: 0;
+    }
+  }
+}
+
+/* ==========================================================================
+ui bootstrap tweaks
+========================================================================== */
+.nav,
+.pagination,
+.carousel,
+.panel-title a {
+  cursor: pointer;
+}
+
+.thread-dump-modal-lock {
+  max-width: 450px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dropdown-menu {
+  padding-left: 0px;
+}
+
+/* ==========================================================================
+angular-cli removes postcss-rtl processed inline css, processed rules must be added here instead
+========================================================================== */
+/* page-ribbon.component.scss */
+.ribbon {
+  left: -3.5em;
+  -moz-transform: rotate(-45deg);
+  -ms-transform: rotate(-45deg);
+  -o-transform: rotate(-45deg);
+  -webkit-transform: rotate(-45deg);
+  transform: rotate(-45deg);
+}
+
+/* navbar.component.scss */
+.navbar {
+  ul.navbar-nav {
+    .nav-item {
+      margin-left: 0.5em;
+    }
+  }
+}
+/* jhipster-needle-scss-add-main JHipster will add new css style */

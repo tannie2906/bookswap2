@@ -1,0 +1,178 @@
+<div>
+  <h2 id="page-heading" data-cy="SwaplistHeading">
+    <span>Swaplists</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
+        <span>Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-swaplist"
+        [routerLink]="['/swaplist/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span> Create a new Swaplist </span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error></jhi-alert-error>
+
+  <jhi-alert></jhi-alert>
+
+  <div class="alert alert-warning" id="no-result" *ngIf="swaplists?.length === 0">
+    <span>No Swaplists found</span>
+  </div>
+
+  <div class="table-responsive table-entities" id="entities" *ngIf="swaplists && swaplists.length > 0">
+    <table class="table table-striped" aria-describedby="page-heading">
+      <thead>
+        <tr jhiSort [(predicate)]="predicate" [(ascending)]="ascending" (sortChange)="navigateToWithComponentValues()">
+          <th scope="col" jhiSortBy="id">
+            <div class="d-flex">
+              <span>ID</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="timeAdded">
+            <div class="d-flex">
+              <span>Time Added</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="userProfile.id">
+            <div class="d-flex">
+              <span>User Profile</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="book.id">
+            <div class="d-flex">
+              <span>Book</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let swaplist of swaplists; trackBy: trackId" data-cy="entityTable">
+          <td>
+            <a [routerLink]="['/swaplist', swaplist.id, 'view']">{{ swaplist.id }}</a>
+          </td>
+          <td>{{ swaplist.timeAdded | formatMediumDatetime }}</td>
+          <td>
+            <div *ngIf="swaplist.userProfile">
+              <a [routerLink]="['/user-profile', swaplist.userProfile.id, 'view']">{{ swaplist.userProfile.id }}</a>
+            </div>
+          </td>
+          <td>
+            <span *ngFor="let book of swaplist.books; let last = last">
+              <a class="form-control-static" [routerLink]="['/book', book.id, 'view']">{{ book.id }}</a
+              >{{ last ? '' : ', ' }}
+            </span>
+          </td>
+          <td class="text-end">
+            <div class="btn-group">
+              <button
+                type="submit"
+                [routerLink]="['/swaplist', swaplist.id, 'view']"
+                class="btn btn-info btn-sm"
+                data-cy="entityDetailsButton"
+              >
+                <fa-icon icon="eye"></fa-icon>
+                <span class="d-none d-md-inline">View</span>
+              </button>
+
+              <button
+                type="submit"
+                [routerLink]="['/swaplist', swaplist.id, 'edit']"
+                class="btn btn-primary btn-sm"
+                data-cy="entityEditButton"
+              >
+                <fa-icon icon="pencil-alt"></fa-icon>
+                <span class="d-none d-md-inline">Edit</span>
+              </button>
+
+              <button type="submit" (click)="delete(swaplist)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                <fa-icon icon="times"></fa-icon>
+                <span class="d-none d-md-inline">Delete</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!--    <div class="Books">-->
+    <!--      <div class="book__list">-->
+    <!--        <img src="content/images/book1.jpg" alt="" class="book__image" />-->
+    <!--        <div class="book__details">-->
+    <!--          <h3 class="book__title">The Boy in the Striped Pyjamas</h3>-->
+    <!--          <h4 class="book__author">John Bayne</h4>-->
+    <!--          <button [routerLink]="['/swap']" class="swap">Swap</button>-->
+    <!--        </div>-->
+    <!--      </div>-->
+    <!--      <div class="book__list">-->
+    <!--        <img src="content/images/book2.jpg" alt="" class="book__image" />-->
+    <!--        <div class="book__details">-->
+    <!--          <h3 class="book__title">Invisible Man</h3>-->
+    <!--          <h4 class="book__author">Ralph Ellison</h4>-->
+    <!--          <button [routerLink]="['/swap']" class="swap">Swap</button>-->
+    <!--        </div>-->
+    <!--      </div>-->
+    <!--      <div class="book__list">-->
+    <!--        <img src="content/images/book3.jpg" alt="" class="book__image" />-->
+    <!--        <div class="book__details">-->
+    <!--          <h3 class="book__title">Macbeth</h3>-->
+    <!--          <h4 class="book__author">William Shakespeare</h4>-->
+    <!--          <button [routerLink]="['/swap']" class="swap">Swap</button>-->
+    <!--        </div>-->
+    <!--      </div>-->
+    <!--      <div class="book__list">-->
+    <!--        <img src="content/images/book4.jpg" alt="" class="book__image" />-->
+    <!--        <div class="book__details">-->
+    <!--          <h3 class="book__title">A Game Of Thrones</h3>-->
+    <!--          <h4 class="book__author">George R.R. Martin</h4>-->
+    <!--          <button [routerLink]="['/swap']" class="swap">Swap</button>-->
+    <!--        </div>-->
+    <!--      </div>-->
+    <!--      <div class="book__list">-->
+    <!--        <img src="content/images/book5.jpg" alt="" class="book__image" />-->
+    <!--        <div class="book__details">-->
+    <!--          <h3 class="book__title">The Hunger Games</h3>-->
+    <!--          <h4 class="book__author">Suzanne Collins</h4>-->
+    <!--          <button [routerLink]="['/swap']" class="swap">Swap</button>-->
+    <!--        </div>-->
+    <!--      </div>-->
+    <!--      <div class="book__list">-->
+    <!--        <img src="content/images/book8.jpg" alt="" class="book__image" />-->
+    <!--        <div class="book__details">-->
+    <!--          <h3 class="book__title">Harry Potter and the Half-Blood Prince</h3>-->
+    <!--          <h4 class="book__author">JK Rowling</h4>-->
+    <!--          <button [routerLink]="['/swap']" class="swap">Swap</button>-->
+    <!--        </div>-->
+    <!--      </div>-->
+    <!--      <div class="book__list">-->
+    <!--        <img src="content/images/book6.jpg" alt="" class="book__image" />-->
+    <!--        <div class="book__details">-->
+    <!--          <h3 class="book__title">To Kill a Mockingbird</h3>-->
+    <!--          <h4 class="book__author">Harper lee</h4>-->
+    <!--          <button [routerLink]="['/swap']" class="swap">Swap</button>-->
+    <!--        </div>-->
+    <!--      </div>-->
+    <!--      <div class="book__list">-->
+    <!--        <img src="content/images/book7.jpg" alt="" class="book__image" />-->
+    <!--        <div class="book__details">-->
+    <!--          <h3 class="book__title">The Kite Runner</h3>-->
+    <!--          <h4 class="book__author">Khaled Hosseini</h4>-->
+    <!--          <button [routerLink]="['/swap']" class="swap">Swap</button>-->
+    <!--        </div>-->
+    <!--      </div>-->
+    <!--    </div>-->
+  </div>
+</div>

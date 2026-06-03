@@ -1,0 +1,100 @@
+entity UserProfile {
+    userName String required minlength(3) 
+    emailAddress String required
+    location String
+    telephoneNumber String
+    averageUserRating Float	min(0) max(10)// average
+    averageBookRating Float	min(0) max(10)// average
+    profilePicture ImageBlob
+}
+
+
+relationship OneToOne {
+	UserProfile to User
+}
+
+enum Format {
+     HARDBACK(Hardback), PAPERBACK(Paperback)
+}
+
+entity Book {
+    title String required minlength(1)
+    author String required minlength(1)
+    yearPublished Integer min(0) max(2024)
+    format Format required 
+    bookPages Integer 
+    publisher String 
+    isbn String 
+    genre String
+    description TextBlob required 
+    bookCover ImageBlob required
+}
+
+enum PairStatus {	// Allows for the swaplist (HAVE) and wishlist (WANT) to be derived
+					// SELECT * FROM Book WHERE UserBookPair.status = <HAVE/WANT>
+	WANT, HAVE		
+}
+
+entity UserBookPair {
+    status PairStatus required
+    bookCondition String
+}
+
+relationship OneToMany {
+	UserProfile to UserBookPair 
+	Book to UserBookPair
+}
+
+enum SwapStatus {	// Allows for the accepted swap (ACCEPTED), rejected swap (REJECTED) and pending swap (PENDING) lists to be derived
+					// SELECT * FROM UserBookPair WHERE Swap.status = <ACCEPTED/REJECTED/PENDING>
+	ACCEPTED, REJECTED, PENDING, COMPLETED
+}
+
+entity Swap {
+   dateMade Instant
+   status SwapStatus required
+}
+
+entity SwapRating {
+    userRating Float min(0) max(10)
+    bookRating Float min(0) max(10)
+}
+
+relationship OneToOne {		// one swap from each user
+    Swap{user1rating} to SwapRating
+    Swap{user2rating} to SwapRating
+}
+
+relationship ManyToOne {
+    SwapRating to UserProfile
+	SwapRating to Swap
+}
+
+relationship ManyToOne {
+    Swap{pair1} to UserBookPair 
+    Swap{pair2} to UserBookPair	
+}
+
+entity Wishlist {
+    timeAdded Instant
+}
+
+entity Swaplist {
+	timeAdded Instant
+}
+
+entity Matches {
+
+}
+
+relationship OneToOne {
+    Wishlist to UserProfile
+    Swaplist to UserProfile
+    Matches to UserProfile
+}
+
+relationship ManyToMany {
+   Wishlist to Book
+   Swaplist to Book
+   Matches to Swap
+}

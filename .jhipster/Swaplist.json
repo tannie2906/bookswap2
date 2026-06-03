@@ -1,0 +1,35 @@
+{
+  "applications": "*",
+  "changelogDate": "20240301142829",
+  "dto": "no",
+  "embedded": false,
+  "entityTableName": "swaplist",
+  "fields": [
+    {
+      "fieldName": "timeAdded",
+      "fieldType": "Instant"
+    }
+  ],
+  "fluentMethods": true,
+  "jpaMetamodelFiltering": false,
+  "name": "Swaplist",
+  "pagination": "no",
+  "readOnly": false,
+  "relationships": [
+    {
+      "otherEntityName": "userProfile",
+      "otherEntityRelationshipName": "swaplist",
+      "ownerSide": true,
+      "relationshipName": "userProfile",
+      "relationshipType": "one-to-one"
+    },
+    {
+      "otherEntityName": "book",
+      "otherEntityRelationshipName": "swaplist",
+      "ownerSide": true,
+      "relationshipName": "book",
+      "relationshipType": "many-to-many"
+    }
+  ],
+  "service": "no"
+}

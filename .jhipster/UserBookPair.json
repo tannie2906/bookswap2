@@ -1,0 +1,39 @@
+{
+  "applications": "*",
+  "changelogDate": "20240301142825",
+  "dto": "no",
+  "embedded": false,
+  "entityTableName": "user_book_pair",
+  "fields": [
+    {
+      "fieldName": "status",
+      "fieldType": "PairStatus",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "WANT,HAVE"
+    },
+    {
+      "fieldName": "bookCondition",
+      "fieldType": "String"
+    }
+  ],
+  "fluentMethods": true,
+  "jpaMetamodelFiltering": false,
+  "name": "UserBookPair",
+  "pagination": "no",
+  "readOnly": false,
+  "relationships": [
+    {
+      "otherEntityName": "userProfile",
+      "otherEntityRelationshipName": "userBookPair",
+      "relationshipName": "userProfile",
+      "relationshipType": "many-to-one"
+    },
+    {
+      "otherEntityName": "book",
+      "otherEntityRelationshipName": "userBookPair",
+      "relationshipName": "book",
+      "relationshipType": "many-to-one"
+    }
+  ],
+  "service": "no"
+}

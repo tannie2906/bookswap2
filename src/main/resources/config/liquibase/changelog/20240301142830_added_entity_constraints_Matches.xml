@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <!--
+        Added the constraints for entity Matches.
+    -->
+    <changeSet id="20240301142830-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="user_profile_id"
+                                 baseTableName="matches"
+                                 constraintName="fk_matches__user_profile_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="user_profile"/>
+
+        <addForeignKeyConstraint baseColumnNames="matches_id"
+                                 baseTableName="rel_matches__swap"
+                                 constraintName="fk_rel_matches__swap__matches_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="matches"/>
+
+        <addForeignKeyConstraint baseColumnNames="swap_id"
+                                 baseTableName="rel_matches__swap"
+                                 constraintName="fk_rel_matches__swap__swap_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="swap"/>
+    </changeSet>
+</databaseChangeLog>

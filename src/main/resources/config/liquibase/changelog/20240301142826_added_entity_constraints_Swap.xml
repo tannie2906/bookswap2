@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <!--
+        Added the constraints for entity Swap.
+    -->
+    <changeSet id="20240301142826-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="user1rating_id"
+                                 baseTableName="swap"
+                                 constraintName="fk_swap__user1rating_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="swap_rating"/>
+
+        <addForeignKeyConstraint baseColumnNames="user2rating_id"
+                                 baseTableName="swap"
+                                 constraintName="fk_swap__user2rating_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="swap_rating"/>
+
+        <addForeignKeyConstraint baseColumnNames="pair1_id"
+                                 baseTableName="swap"
+                                 constraintName="fk_swap__pair1_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="user_book_pair"/>
+
+        <addForeignKeyConstraint baseColumnNames="pair2_id"
+                                 baseTableName="swap"
+                                 constraintName="fk_swap__pair2_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="user_book_pair"/>
+    </changeSet>
+</databaseChangeLog>

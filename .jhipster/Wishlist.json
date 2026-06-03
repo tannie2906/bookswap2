@@ -1,0 +1,35 @@
+{
+  "applications": "*",
+  "changelogDate": "20240301142828",
+  "dto": "no",
+  "embedded": false,
+  "entityTableName": "wishlist",
+  "fields": [
+    {
+      "fieldName": "timeAdded",
+      "fieldType": "Instant"
+    }
+  ],
+  "fluentMethods": true,
+  "jpaMetamodelFiltering": false,
+  "name": "Wishlist",
+  "pagination": "no",
+  "readOnly": false,
+  "relationships": [
+    {
+      "otherEntityName": "userProfile",
+      "otherEntityRelationshipName": "wishlist",
+      "ownerSide": true,
+      "relationshipName": "userProfile",
+      "relationshipType": "one-to-one"
+    },
+    {
+      "otherEntityName": "book",
+      "otherEntityRelationshipName": "wishlist",
+      "ownerSide": true,
+      "relationshipName": "book",
+      "relationshipType": "many-to-many"
+    }
+  ],
+  "service": "no"
+}

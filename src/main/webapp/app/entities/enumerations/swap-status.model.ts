@@ -1,0 +1,9 @@
+export enum SwapStatus {
+  ACCEPTED = 'ACCEPTED',
+
+  REJECTED = 'REJECTED',
+
+  PENDING = 'PENDING',
+
+  COMPLETED = 'COMPLETED',
+}

@@ -1,0 +1,48 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="userBookPair">
+      <h2 data-cy="userBookPairDetailsHeading"><span>User Book Pair</span></h2>
+
+      <hr />
+
+      <jhi-alert-error></jhi-alert-error>
+
+      <jhi-alert></jhi-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span>ID</span></dt>
+        <dd>
+          <span>{{ userBookPair.id }}</span>
+        </dd>
+        <dt><span>Status</span></dt>
+        <dd>
+          <span>{{ userBookPair.status }}</span>
+        </dd>
+        <dt><span>Book Condition</span></dt>
+        <dd>
+          <span>{{ userBookPair.bookCondition }}</span>
+        </dd>
+        <dt><span>User Profile</span></dt>
+        <dd>
+          <div *ngIf="userBookPair.userProfile">
+            <a [routerLink]="['/user-profile', userBookPair.userProfile.id, 'view']">{{ userBookPair.userProfile.id }}</a>
+          </div>
+        </dd>
+        <dt><span>Book</span></dt>
+        <dd>
+          <div *ngIf="userBookPair.book">
+            <a [routerLink]="['/book', userBookPair.book.id, 'view']">{{ userBookPair.book.id }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span>Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/user-book-pair', userBookPair.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span>Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

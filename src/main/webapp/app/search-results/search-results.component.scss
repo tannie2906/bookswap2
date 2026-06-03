@@ -1,0 +1,124 @@
+.search-results-page {
+  /*to make the footer gap*/
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  height: 90vh;
+  padding-top: 20px;
+}
+
+.search-text {
+  font-size: 35px;
+}
+
+/*.search-results-container {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 10px 40px;
+  gap: 3%;
+}*/
+
+.book-container {
+  /*row and column*/
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start; /* book start at first row */
+  padding: 10px 40px;
+  gap: 1%;
+}
+
+.book-container > div {
+  flex: 0 0 calc(21% - 2%); /*each book item occupies how many container width*/
+  margin-bottom: 2%;
+}
+
+.book-item {
+  /*solo book*/
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.book-container img {
+  width: 100%;
+  height: auto;
+  max-width: 150px;
+  max-height: 220px;
+  object-fit: cover;
+}
+
+.text-container {
+  margin-top: 2px; /* Add space between image and text */
+  color: var(--text-color);
+}
+
+.no-results {
+  text-align: center; /* Center-align the content */
+  padding: 50px 0; /* Add padding to create space around the button */
+  background-color: var(--background-color);
+  font-size: 20px;
+}
+
+/*.search-results-container img {
+  width: 100%;
+  height: auto;
+  max-width: 150px;
+  max-height: 220px;
+  object-fit: cover;
+  height: 220px;
+}*/
+
+.book-container h2 {
+  margin-top: 10px;
+  font-size: calc(1.2 * var(--user-font-size));
+  font-weight: bold;
+}
+
+.book-container p {
+  font-size: var(--user-font-size);
+}
+
+.book-container h2,
+.book-container p {
+  overflow: hidden;
+  word-wrap: break-word;
+  width: 100%;
+  text-decoration: none;
+  color: var(--text-color);
+}
+
+/*.search-result-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}*/
+
+.add-book-button {
+  border: none;
+  background-color: #e0d2c2;
+  border-radius: 8px; /* Change the background color as desired */
+  padding: 8px 12px;
+  margin-right: 10px; /* Adjust the gap between buttons */
+  margin-bottom: 10px; /* Adjust the gap between button and description */
+  width: auto;
+  font-size: 14px;
+}
+
+@media (max-width: 768px) {
+  .book-container > div {
+    flex: 0 0 30%;
+    margin: 1.3%;
+  }
+}
+
+/* wait autoprefixer update to allow simple generation of high pixel density media query */
+@media only screen and (-webkit-min-device-pixel-ratio: 2),
+  //only screen and (-moz-min-device-pixel-ratio: 2),
+  only screen and (-o-min-device-pixel-ratio: 2/1),
+  only screen and (min-resolution: 192dpi),
+  only screen and (min-resolution: 2dppx) {
+}

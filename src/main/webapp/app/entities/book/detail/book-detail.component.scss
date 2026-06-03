@@ -1,0 +1,116 @@
+@import 'content/scss/global.scss';
+
+p,
+.book-format,
+.thisbtn {
+  font-size: var(--user-font-size);
+}
+
+.book-details-container {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.book-cover {
+  flex: 0 0 auto;
+  margin-right: 20px;
+  margin-bottom: 20px;
+}
+
+.book-info {
+  flex: 1;
+}
+
+.book-cover img {
+  width: 100%;
+  height: auto;
+  max-width: 260px;
+  max-height: 330px;
+  object-fit: contain;
+}
+
+@media (max-width: 767px) {
+  .book-cover {
+    flex: 0 0 100%; // Ensure book cover takes full width on smaller screens
+    margin-right: 0; // Remove right margin on smaller screens
+    margin-bottom: 20px; // Add margin below book cover
+  }
+  .book-info {
+    flex: 0 0 100%; // Ensure book info takes full width on smaller screens
+  }
+}
+
+h4 {
+  font-size: calc(1.8 * var(--user-font-size));
+}
+
+.rounded-button {
+  border: none;
+  border-radius: 10px; /* Change the background color as desired */
+  padding: 10px 15px;
+  margin-right: 10px; /* Adjust the gap between buttons */
+  margin-bottom: 10px; /* Adjust the gap between button and description */
+  width: 170px;
+}
+
+.book-information > div {
+  flex: 0 0 calc(50% - 5px); /* Two items per row with a smaller gap */
+  padding: 5px;
+  margin-bottom: 10px; /* Add margin between rows */
+}
+
+.book-information > div:nth-child(odd) {
+  font-weight: bold; /* Style dt */
+}
+
+.book-information > div > span {
+  display: block; /* Ensure each dd is on its own line */
+}
+
+.user-offers-container {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 30px 5px 30px 10px; // top right bottom left
+  margin-bottom: 20px;
+  background-color: var(--container-bg);
+  border-radius: 20px;
+}
+
+/* RHYS: COMMENTED OUT TEMPORARILY TO AVOID PIPELINE "BUDGET" ISSUE*/
+.ratings {
+  margin-right: 10px;
+  margin-left: 20px;
+  font-size: var(--user-font-size);
+}
+.order-button {
+  background-color: #e0d2c2;
+  color: #333333;
+  font-weight: bold;
+  border: none;
+  border-radius: 10px;
+  padding: 5px 5px;
+  cursor: pointer;
+  width: 100px;
+  height: auto;
+  max-height: 35px;
+
+  margin-top: 19px;
+  font-size: var(--user-font-size);
+}
+.edit-link {
+  color: green; // Set the text color to green
+  text-decoration: none; // Remove underline
+  font-size: var(--user-font-size);
+}
+.edit-link:hover {
+  color: darkgreen; // Change color on hover
+}
+.book-mini-icon {
+  width: 75px;
+  height: 100px;
+  background-color: grey;
+  margin-right: 20px;
+  margin-left: 20px;
+  align-items: center;
+}
+/**/

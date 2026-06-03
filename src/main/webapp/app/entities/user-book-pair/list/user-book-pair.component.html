@@ -1,0 +1,117 @@
+<div>
+  <h2 id="page-heading" data-cy="UserBookPairHeading">
+    <span>User Book Pairs</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading">
+        <fa-icon icon="sync" [spin]="isLoading"></fa-icon>
+        <span>Refresh list</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-user-book-pair"
+        [routerLink]="['/user-book-pair/new']"
+      >
+        <fa-icon icon="plus"></fa-icon>
+        <span> Create a new User Book Pair </span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error></jhi-alert-error>
+
+  <jhi-alert></jhi-alert>
+
+  <div class="alert alert-warning" id="no-result" *ngIf="userBookPairs?.length === 0">
+    <span>No User Book Pairs found</span>
+  </div>
+
+  <div class="table-responsive table-entities" id="entities" *ngIf="userBookPairs && userBookPairs.length > 0">
+    <table class="table table-striped" aria-describedby="page-heading">
+      <thead>
+        <tr jhiSort [(predicate)]="predicate" [(ascending)]="ascending" (sortChange)="navigateToWithComponentValues()">
+          <th scope="col" jhiSortBy="id">
+            <div class="d-flex">
+              <span>ID</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="status">
+            <div class="d-flex">
+              <span>Status</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="bookCondition">
+            <div class="d-flex">
+              <span>Book Condition</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="userProfile.id">
+            <div class="d-flex">
+              <span>User Profile</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col" jhiSortBy="book.id">
+            <div class="d-flex">
+              <span>Book</span>
+              <fa-icon class="p-1" icon="sort"></fa-icon>
+            </div>
+          </th>
+          <th scope="col"></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let userBookPair of userBookPairs; trackBy: trackId" data-cy="entityTable">
+          <td>
+            <a [routerLink]="['/user-book-pair', userBookPair.id, 'view']">{{ userBookPair.id }}</a>
+          </td>
+          <td>{{ userBookPair.status }}</td>
+          <td>{{ userBookPair.bookCondition }}</td>
+          <td>
+            <div *ngIf="userBookPair.userProfile">
+              <a [routerLink]="['/user-profile', userBookPair.userProfile.id, 'view']">{{ userBookPair.userProfile.id }}</a>
+            </div>
+          </td>
+          <td>
+            <div *ngIf="userBookPair.book">
+              <a [routerLink]="['/book', userBookPair.book.id, 'view']">{{ userBookPair.book.id }}</a>
+            </div>
+          </td>
+          <td class="text-end">
+            <div class="btn-group">
+              <button
+                type="submit"
+                [routerLink]="['/user-book-pair', userBookPair.id, 'view']"
+                class="btn btn-info btn-sm"
+                data-cy="entityDetailsButton"
+              >
+                <fa-icon icon="eye"></fa-icon>
+                <span class="d-none d-md-inline">View</span>
+              </button>
+
+              <button
+                type="submit"
+                [routerLink]="['/user-book-pair', userBookPair.id, 'edit']"
+                class="btn btn-primary btn-sm"
+                data-cy="entityEditButton"
+              >
+                <fa-icon icon="pencil-alt"></fa-icon>
+                <span class="d-none d-md-inline">Edit</span>
+              </button>
+
+              <button type="submit" (click)="delete(userBookPair)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                <fa-icon icon="times"></fa-icon>
+                <span class="d-none d-md-inline">Delete</span>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,179 @@
+<div class="page-wrapper">
+  <div>
+    <!-- ACCEPTED SWAPS -->
+
+    <div style="padding-top: 30px"><span class="heading">Accepted swaps</span></div>
+    <div><span class="subheading">Get in contact to make these swaps happen!</span></div>
+    <!-- DISPLAYING CRICKET IF NO MATCHES ARE FOUND -->
+
+    <div *ngIf="getAcceptedSwaps().length == 0">
+      <div class="heading">No matches found!</div>
+      <div class="subheading">Make more offers by browsing books on the home page!</div>
+      <img src="content/images/cricket.png" alt="" class="icon_image" />
+    </div>
+
+    <div class="swap-container">
+      <div class="swap-container" *ngFor="let swap of getAcceptedSwaps(); trackBy: trackId">
+        <div class="book-item" style="width: 250px" *ngFor="let swapDetails of getGivingBook(swap); trackBy: bookId">
+          <p class="standard-text">You give...</p>
+          <a [routerLink]="['/book', swapDetails.book.id, 'view']">
+            <img [src]="'data:image/jpeg;base64,' + swapDetails.book.bookCover" alt="Book Cover" style="width: 200px; height: 300px" />
+          </a>
+          <span class="heading">{{ swapDetails.book.title }}</span>
+          <p class="standard-text">{{ swapDetails.book.author }}</p>
+        </div>
+
+        <div class="book-item">
+          <img class="arrow_card" alt="" src="content/images/Bdirectional-arrow.png" />
+          <!--Swap with id: {{ swap.id }}-->
+          <button
+            style="text-align: center; margin-top: 10px"
+            class="btn btn-danger btn-sm"
+            type="submit"
+            (click)="cancelSwap(swap)"
+            data-cy="entityDeleteButton"
+          >
+            <div style="text-align: center">Cancel</div>
+          </button>
+          <div *ngFor="let involvedProfile of getInvolvedProfile(swap); trackBy: trackId" style="text-align: center" class="action-button">
+            <a [routerLink]="['/user-profile', involvedProfile.id, 'view']" style="color: black; text-decoration: none">
+              View <a style="color: blue; text-decoration: underline">{{ involvedProfile.userName }}'s</a> profile to get in touch!</a
+            >
+          </div>
+          <div *ngFor="let swapDetails of getReceiveBook(swap); trackBy: bookId">
+            <div class="action-button" *ngIf="!isValidSwapDetails(swapDetails)">
+              Completed your swap? Leave a rating!
+              <div style="margin-top: 10px"><jhi-swap-rating-form [swapDetails]="swapDetails"></jhi-swap-rating-form></div>
+            </div>
+            <div class="action-button" *ngIf="isValidSwapDetails(swapDetails)">Thank you for leaving a rating!</div>
+          </div>
+        </div>
+
+        <div class="book-item" style="width: 250px" *ngFor="let swapDetails of getReceiveBook(swap); trackBy: bookId">
+          <p class="standard-text">You receive...</p>
+          <a [routerLink]="['/book', swapDetails.book.id, 'view']">
+            <img [src]="'data:image/jpeg;base64,' + swapDetails.book.bookCover" alt="Book Cover" style="width: 200px; height: 300px" />
+          </a>
+          <span class="heading">{{ swapDetails.book.title }}</span>
+          <p class="standard-text">{{ swapDetails.book.author }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!--
+     INCOMING SWAPS. Test change for staging
+  -->
+    <div style="margin-top: 50px"><span class="heading">Incoming swaps</span></div>
+    <div><span class="subheading">See what offers people have sent you!</span></div>
+
+    <!-- DISPLAYING CRICKET IF NO MATCHES ARE FOUND -->
+    <div *ngIf="getIncomingSwaps().length == 0">
+      <!--Both incoming and pending use containsPending since the two cannot be seperated without access to pairs -->
+      <div class="heading">No matches found!</div>
+      <div class="subheading">Make more offers by browsing books on the home page!</div>
+      <img src="content/images/cricket.png" alt="" class="icon_image" />
+    </div>
+
+    <!-- DISPLAYING CONTENT -->
+    <div class="swap-container">
+      <div class="swap-container" *ngFor="let swap of getIncomingSwaps(); trackBy: trackId">
+        <div class="book-item" style="width: 250px" *ngFor="let swapDetails of getGivingBook(swap); trackBy: bookId">
+          <p class="standard-text">You offered...</p>
+          <a [routerLink]="['/book', swapDetails.book.id, 'view']">
+            <img [src]="'data:image/jpeg;base64,' + swapDetails.book.bookCover" alt="Book Cover" style="width: 200px; height: 300px" />
+          </a>
+          <span class="heading">{{ swapDetails.book.title }}</span>
+          <p class="standard-text">{{ swapDetails.book.author }}</p>
+        </div>
+
+        <div class="book-item">
+          <img class="arrow_card" alt="" src="content/images/Bdirectional-arrow.png" />
+          <button style="text-align: center" class="action-button" type="submit" (click)="acceptSwap(swap)" data-cy="entityDeleteButton">
+            <div style="text-align: center">Accept</div>
+          </button>
+          <button style="text-align: center" class="action-button" type="submit" (click)="declineSwap(swap)" data-cy="entityDeleteButton">
+            <div style="text-align: center">Decline</div>
+          </button>
+        </div>
+
+        <div class="book-item" style="width: 200px" *ngFor="let swapDetails of getReceiveBook(swap); trackBy: bookId">
+          <p class="standard-text">You requested...</p>
+          <a [routerLink]="['/book', swapDetails.book.id, 'view']">
+            <img [src]="'data:image/jpeg;base64,' + swapDetails.book.bookCover" alt="Book Cover" style="width: 200px; height: 300px" />
+          </a>
+          <span class="heading">{{ swapDetails.book.title }}</span>
+          <p class="standard-text">{{ swapDetails.book.author }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!--
+     PENDING SWAP
+  -->
+    <div style="margin-top: 50px"><span class="heading">Pending swaps</span></div>
+    <div><span class="subheading">Track the offers you've made!</span></div>
+
+    <!-- DISPLAYING CRICKET IF NO MATCHES ARE FOUND -->
+    <div *ngIf="getPendingSwaps().length == 0">
+      <div class="heading">No matches found!</div>
+      <div class="subheading">Make more offers by browsing books on the homepage!</div>
+      <img src="content/images/cricket.png" alt="" class="icon_image" />
+    </div>
+
+    <!-- DISPLAYING CONTENT -->
+    <div class="swap-container">
+      <div class="swap-container" *ngFor="let swap of getPendingSwaps(); trackBy: trackId">
+        <div class="book-item" style="width: 200px" *ngFor="let swapDetails of getGivingBook(swap); trackBy: bookId">
+          <p class="standard-text">You offered...</p>
+          <a [routerLink]="['/book', swapDetails.book.id, 'view']">
+            <img [src]="'data:image/jpeg;base64,' + swapDetails.book.bookCover" alt="Book Cover" style="width: 200px; height: 300px" />
+          </a>
+          <span class="heading">{{ swapDetails.book.title }}</span>
+          <p class="standard-text">{{ swapDetails.book.author }}</p>
+        </div>
+
+        <div class="book-item">
+          <img class="arrow_card" alt="" src="content/images/Bdirectional-arrow.png" />
+          <button
+            style="text-align: center; margin-top: 10px"
+            class="btn btn-danger btn-sm"
+            type="submit"
+            (click)="cancelSwap(swap)"
+            data-cy="entityDeleteButton"
+          >
+            <div style="text-align: center">Cancel swap</div>
+          </button>
+        </div>
+
+        <div class="book-item" style="width: 200px" *ngFor="let swapDetails of getReceiveBook(swap); trackBy: bookId">
+          <p class="standard-text">You requested...</p>
+          <a [routerLink]="['/book', swapDetails.book.id, 'view']">
+            <img [src]="'data:image/jpeg;base64,' + swapDetails.book.bookCover" alt="Book Cover" style="width: 200px; height: 300px" />
+          </a>
+          <span class="heading">{{ swapDetails.book.title }}</span>
+          <p class="standard-text">{{ swapDetails.book.author }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ARROW CARD THINGY (KEPT HERE FOR COPYING THE BUTTON)-->
+    <!-- For loops (*ngFor and *ngIf) -->
+
+    <!--
+  <div class="arrow_list" *ngIf="allSwaps && allSwaps.length > 0">
+    <div class="arrow_list" *ngFor="let swap of allSwaps; trackBy: trackId">
+      <div class="arrow-card" *ngIf="swap.status == 'PENDING' && isUserInvolved(swap)">
+        <img class="arrow_card" alt="" src="content/images/Bdirectional-arrow.png" />
+        <a class="arrow_card" [routerLink]="['/swap', swap.id, 'view']">{{ swap.id }}</a>
+        <button style="text-align: center" class="btn btn-danger btn-sm" type="submit" (click)="delete(swap)" data-cy="entityDeleteButton">
+          <div style="text-align: center" class="d-none d-md-inline">Cancel swap</div>
+        </button>
+      </div>
+    </div>
+  </div>
+  -->
+
+    <div style="padding-top: 50px; padding-bottom: 50px"></div>
+    <!-- Space before the bottom of the page-->
+  </div>
+</div>

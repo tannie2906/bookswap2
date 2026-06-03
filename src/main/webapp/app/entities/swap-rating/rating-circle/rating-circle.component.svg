@@ -1,0 +1,6 @@
+<svg class="user-rating" viewBox="0 0 200 200" width="10vw" height="10vw">
+    <circle class="rating-circle" stroke="gray" [attr.stroke-width]="width" fill="transparent" [attr.r]="r" [attr.cx]="diff" [attr.cy]="diff" />
+    <circle class="rating-circle" [attr.stroke]="colour" [attr.stroke-width]="width" fill="transparent" [attr.r]="r" [attr.cx]="diff"
+        [attr.cy]="diff" [style.strokeDasharray]="circ" [style.strokeDashoffset]="dashOffset" />
+    <text class="rating-text" x="50%" y="53%" text-anchor="middle"> {{ rating }} </text>
+</svg>

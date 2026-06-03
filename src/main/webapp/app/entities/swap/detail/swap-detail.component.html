@@ -1,0 +1,60 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <div *ngIf="swap">
+      <h2 data-cy="swapDetailsHeading"><span>Swap</span></h2>
+
+      <hr />
+
+      <jhi-alert-error></jhi-alert-error>
+
+      <jhi-alert></jhi-alert>
+
+      <dl class="row-md jh-entity-details">
+        <dt><span>ID</span></dt>
+        <dd>
+          <span>{{ swap.id }}</span>
+        </dd>
+        <dt><span>Date Made</span></dt>
+        <dd>
+          <span>{{ swap.dateMade | formatMediumDatetime }}</span>
+        </dd>
+        <dt><span>Status</span></dt>
+        <dd>
+          <span>{{ swap.status }}</span>
+        </dd>
+        <dt><span>User 1 Rating</span></dt>
+        <dd>
+          <div *ngIf="swap.user1rating">
+            <a [routerLink]="['/swap-rating', swap.user1rating.id, 'view']">{{ swap.user1rating.id }}</a>
+          </div>
+        </dd>
+        <dt><span>User 2 Rating</span></dt>
+        <dd>
+          <div *ngIf="swap.user2rating">
+            <a [routerLink]="['/swap-rating', swap.user2rating.id, 'view']">{{ swap.user2rating.id }}</a>
+          </div>
+        </dd>
+        <dt><span>Pair 1</span></dt>
+        <dd>
+          <div *ngIf="swap.pair1">
+            <a [routerLink]="['/user-book-pair', swap.pair1.id, 'view']">{{ swap.pair1.id }}</a>
+          </div>
+        </dd>
+        <dt><span>Pair 2</span></dt>
+        <dd>
+          <div *ngIf="swap.pair2">
+            <a [routerLink]="['/user-book-pair', swap.pair2.id, 'view']">{{ swap.pair2.id }}</a>
+          </div>
+        </dd>
+      </dl>
+
+      <button type="submit" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+        <fa-icon icon="arrow-left"></fa-icon>&nbsp;<span>Back</span>
+      </button>
+
+      <button type="button" [routerLink]="['/swap', swap.id, 'edit']" class="btn btn-primary">
+        <fa-icon icon="pencil-alt"></fa-icon>&nbsp;<span>Edit</span>
+      </button>
+    </div>
+  </div>
+</div>

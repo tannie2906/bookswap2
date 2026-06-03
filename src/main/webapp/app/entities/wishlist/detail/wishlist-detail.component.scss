@@ -1,0 +1,120 @@
+/* ==========================================================================
+Wishlist page style - ROLE_USER
+========================================================================== */
+
+@import 'content/scss/global.scss';
+
+.heading {
+  //margin-top: 30px;
+  //padding: 0 50px;
+  font-weight: bold;
+  //color: $heading-font-color;
+  color: var(--text-color2);
+  padding-top: 30px; /* Use padding instead of margin */
+  padding-left: 50px; /* Keep the left padding */
+  padding-right: 50px; /* Keep the right padding */
+}
+
+.notice {
+  //margin-top: 30px;
+  align-self: center;
+  width: 80%;
+  padding-top: 20px;
+  padding-left: 30px;
+  border-radius: 10px;
+  background-color: $beige-btn-color;
+  color: $heading-font-color;
+}
+
+h3 {
+  text-decoration: underline;
+  font-size: calc(var(--user-font-size));
+  //padding-top: 10px;
+}
+
+.notice p {
+  font-size: calc(0.8 * var(--user-font-size));
+}
+
+hr {
+  width: 80%;
+}
+
+// button style //
+
+.btn-warning {
+  background-color: #8e4a49;
+  color: white;
+  border: none;
+}
+
+.btn-info {
+  background-color: $beige-btn-color;
+  color: black;
+  border: none;
+}
+
+// wishlist container style //
+
+.book-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  padding: 10px 40px;
+  gap: 1%;
+}
+
+.book-container > div {
+  //flex: 1 0 21%;
+  //margin: 1%;
+  //max-width: 100%;
+  flex: 0 0 calc(21% - 2%); /* Adjusted to 21% with margin considered */
+  margin-bottom: 2%; /* Adjusted margin to create space between rows */
+}
+
+.book-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.book-container img {
+  width: 100%;
+  height: 220px;
+  max-width: 150px; /* Adjusted to have a maximum width for the image */
+  max-height: 220px; /* Adjusted to have a maximum height for the image */
+  object-fit: cover;
+}
+
+.book-container h2 {
+  margin-top: 10px;
+  font-size: calc(1.2 * var(--user-font-size));
+  font-weight: bold;
+}
+
+.book-container p {
+  font-size: calc(var(--user-font-size));
+}
+
+.book-container h2,
+.book-container p {
+  overflow: hidden;
+  word-wrap: break-word;
+  width: 100%;
+}
+
+/* Media query for responsiveness */
+@media (max-width: 768px) {
+  .book-container > div {
+    flex: 0 0 calc(50% - 2%);
+  }
+}
+
+/* wait autoprefixer update to allow simple generation of high pixel density media query */
+@media only screen and (-webkit-min-device-pixel-ratio: 2),
+  //only screen and (-moz-min-device-pixel-ratio: 2),
+  only screen and (-o-min-device-pixel-ratio: 2/1),
+  only screen and (min-resolution: 192dpi),
+  only screen and (min-resolution: 2dppx) {
+}
