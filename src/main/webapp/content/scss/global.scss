@@ -298,3 +298,83 @@ angular-cli removes postcss-rtl processed inline css, processed rules must be ad
   }
 }
 /* jhipster-needle-scss-add-main JHipster will add new css style */
+
+/* user profile detail comp */
+.user-details-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+
+.user-details-card {
+  width: 100%;
+  max-width: 750px;
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 2.5rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+/* Header */
+.profile-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.avatar {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: #6c5ce7;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  margin-bottom: 10px;
+}
+
+.profile-title h2 {
+  margin: 0;
+}
+
+.profile-title p {
+  margin: 5px 0 0;
+  color: gray;
+}
+
+/* GRID */
+.info-grid {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* EACH ROW */
+.info-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 14px;
+  background: #f8f9fb;
+  border-radius: 10px;
+}
+
+/* LABEL */
+.info-box span {
+  font-weight: 600;
+  color: #666;
+  min-width: 120px;
+}
+
+/* VALUE */
+.info-box strong {
+  color: #222;
+  text-align: right;
+}

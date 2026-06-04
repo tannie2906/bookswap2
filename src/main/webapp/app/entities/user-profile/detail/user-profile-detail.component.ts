@@ -33,6 +33,10 @@ export class UserProfileDetailComponent implements OnInit {
     });
   }
 
+  isEditMode = false;
+  tempLocation = '';
+  tempPhone = '';
+
   confirmDelete(): void {
     const result = confirm('Are you sure you want to delete?');
     if (result) {
@@ -64,6 +68,38 @@ export class UserProfileDetailComponent implements OnInit {
     } else {
       alert('Deletion cancelled!');
     }
+  }
+
+  startEdit(): void {
+    if (this.userProfile) {
+      this.tempLocation = this.userProfile.location ?? '';
+      this.tempPhone = this.userProfile.telephoneNumber ?? '';
+      this.isEditMode = true;
+    }
+  }
+
+  cancelEdit(): void {
+    if (this.userProfile) {
+      this.userProfile.location = this.tempLocation;
+      this.userProfile.telephoneNumber = this.tempPhone;
+    }
+    this.isEditMode = false;
+  }
+
+  saveChanges(): void {
+    if (!this.userProfile) return;
+
+    this.userProfileService.update(this.userProfile).subscribe({
+      next: res => {
+        this.userProfile = res.body;
+        this.isEditMode = false;
+        alert('Profile updated successfully!');
+      },
+      error: err => {
+        console.error('Update failed', err);
+        alert('Update failed!');
+      },
+    });
   }
 
   byteSize(base64String: string): string {

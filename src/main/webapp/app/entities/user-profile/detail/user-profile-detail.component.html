@@ -1,42 +1,62 @@
+<div class="action-buttons">
+  <button *ngIf="!isEditMode" (click)="isEditMode = true">Edit</button>
+
+  <button *ngIf="isEditMode" (click)="saveChanges()">Save</button>
+
+  <button *ngIf="isEditMode" (click)="cancelEdit()">Cancel</button>
+</div>
+
 <div class="user-details-container">
-  <div class="user-info">
-    <div class="info-row">
-      <span class="info-label">User Name</span>
-      <span class="info-value">{{ userProfile?.userName }}</span>
+  <div class="user-details-card">
+    <div class="profile-header">
+      <div class="avatar">
+        {{ userProfile?.userName?.charAt(0) }}
+      </div>
+
+      <div class="profile-title">
+        <h2>{{ userProfile?.userName }}</h2>
+        <p>{{ userProfile?.emailAddress }}</p>
+      </div>
     </div>
 
-    <div class="info-row">
-      <span class="info-label">Email Address</span>
-      <span class="info-value">{{ userProfile?.emailAddress }}</span>
-    </div>
+    <div class="info-grid">
+      <!-- LOCATION -->
+      <div class="info-box">
+        <span>Location</span>
 
-    <div class="info-row">
-      <span class="info-label">Location</span>
-      <span class="info-value">{{ userProfile?.location }}</span>
-    </div>
+        <strong *ngIf="!isEditMode">
+          {{ userProfile?.location }}
+        </strong>
 
-    <div class="info-row">
-      <span class="info-label">Telephone Number</span>
-      <span class="info-value">{{ userProfile?.telephoneNumber }}</span>
-    </div>
+        <input *ngIf="isEditMode" [(ngModel)]="userProfile!.location" />
+      </div>
 
-    <div class="info-row">
-      <span class="info-label">Average User Rating</span>
-      <span class="info-value">
-        {{ userProfile?.averageUserRating | number: '1.0-1' }}
-      </span>
-    </div>
+      <!-- PHONE -->
+      <div class="info-box">
+        <span>Phone</span>
 
-    <div class="info-row">
-      <span class="info-label">Average Book Rating</span>
-      <span class="info-value">
-        {{ userProfile?.averageBookRating | number: '1.0-1' }}
-      </span>
-    </div>
+        <strong *ngIf="!isEditMode">
+          {{ userProfile?.telephoneNumber }}
+        </strong>
 
-    <div class="info-row">
-      <span class="info-label">User</span>
-      <span class="info-value">{{ userProfile?.user?.id }}</span>
+        <input *ngIf="isEditMode" [(ngModel)]="userProfile!.telephoneNumber" />
+      </div>
+
+      <!-- READ ONLY FIELDS -->
+      <div class="info-box">
+        <span>User Rating</span>
+        <strong>{{ userProfile?.averageUserRating }}</strong>
+      </div>
+
+      <div class="info-box">
+        <span>Book Rating</span>
+        <strong>{{ userProfile?.averageBookRating }}</strong>
+      </div>
+
+      <div class="info-box">
+        <span>User ID</span>
+        <strong>{{ userProfile?.user?.id }}</strong>
+      </div>
     </div>
   </div>
 </div>
